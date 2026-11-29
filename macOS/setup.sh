@@ -1,4 +1,4 @@
-#!/bin/bash
+#!/usr/bin/env bash
 # setup.sh
 # Installs prerequisites and runs the Ansible playbook
 #
@@ -10,8 +10,8 @@
 #   -c              CI mode: skip interactive sudo prompts (assumes passwordless sudo)
 #   playbook_file   Optional playbook file name (defaults to setup.yaml)
 
-# Exit on error
-set -e
+# Exit on error, on unset variables, and on failures anywhere in a pipeline
+set -euo pipefail
 
 # Initialize verbosity level as empty
 VERBOSITY=""
@@ -25,11 +25,11 @@ while getopts "ve:n:pc" opt; do
   case $opt in
     v)
       # Count the number of 'v's to determine verbosity level
-      if [ -z "$VERBOSITY" ]; then
+      if [[ -z "$VERBOSITY" ]]; then
         VERBOSITY="-v"
-      elif [ "$VERBOSITY" = "-v" ]; then
+      elif [[ "$VERBOSITY" = "-v" ]]; then
         VERBOSITY="-vv"
-      elif [ "$VERBOSITY" = "-vv" ]; then
+      elif [[ "$VERBOSITY" = "-vv" ]]; then
         VERBOSITY="-vvv"
       fi
       ;;
@@ -50,7 +50,7 @@ while getopts "ve:n:pc" opt; do
       CI_MODE=true
       ;;
     \?)
-      echo "Invalid option: -$OPTARG" >&2
+      echo "Invalid option: -${OPTARG:-}" >&2
       exit 1
       ;;
   esac
@@ -77,7 +77,7 @@ run_and_log() {
   return "${PIPESTATUS[0]}"
 }
 
-if [ "$CI_MODE" = true ]; then
+if [[ "$CI_MODE" = true ]]; then
   echo "CI mode: using passwordless sudo" | tee -a "$LOG_FILE"
   SUDO_PASSWORD=""
 else
@@ -124,9 +124,9 @@ fi
 cleanup() {
   echo "Performing cleanup..." | tee -a "$LOG_FILE"
 
-  if [ "$CI_MODE" != true ]; then
+  if [[ "$CI_MODE" != true ]]; then
     # Kill the sudo refresh process if it exists
-    if [ -n "$SUDO_KEEP_ALIVE_PID" ]; then
+    if [[ -n "${SUDO_KEEP_ALIVE_PID:-}" ]]; then
       echo "Killing sudo keep alive process (PID: $SUDO_KEEP_ALIVE_PID)" | tee -a "$LOG_FILE"
       kill "$SUDO_KEEP_ALIVE_PID" >/dev/null 2>&1 || true
     fi
@@ -136,10 +136,10 @@ cleanup() {
     unset HOMEBREW_SUDO_ASKPASS
 
     # Remove the temporary askpass script
-    if [ -n "$ASKPASS_SCRIPT" ] && [ -f "$ASKPASS_SCRIPT" ]; then
+    if [[ -n "${ASKPASS_SCRIPT:-}" ]] && [[ -f "$ASKPASS_SCRIPT" ]]; then
       echo "Removing temporary askpass script: $ASKPASS_SCRIPT" | tee -a "$LOG_FILE"
       rm -f "$ASKPASS_SCRIPT"
-      if [ -f "$ASKPASS_SCRIPT" ]; then
+      if [[ -f "$ASKPASS_SCRIPT" ]]; then
         echo "Warning: Failed to remove askpass script: $ASKPASS_SCRIPT" | tee -a "$LOG_FILE"
       else
         echo "Successfully removed askpass script" | tee -a "$LOG_FILE"
@@ -147,7 +147,7 @@ cleanup() {
     fi
 
     # Remove password from keychain
-    if [ -n "$KEYCHAIN_SERVICE" ] && [ -n "$KEYCHAIN_ACCOUNT" ]; then
+    if [[ -n "${KEYCHAIN_SERVICE:-}" ]] && [[ -n "${KEYCHAIN_ACCOUNT:-}" ]]; then
       echo "Removing password from keychain..." | tee -a "$LOG_FILE"
       if security delete-generic-password -s "$KEYCHAIN_SERVICE" -a "$KEYCHAIN_ACCOUNT" >/dev/null 2>&1; then
         echo "Successfully removed password from keychain" | tee -a "$LOG_FILE"
@@ -162,7 +162,7 @@ cleanup() {
 trap cleanup EXIT INT TERM
 
 # Install Homebrew if not already installed
-if [ -x "/opt/homebrew/bin/brew" ]; then
+if [[ -x "/opt/homebrew/bin/brew" ]]; then
   echo "Homebrew already installed." | tee -a "$LOG_FILE"
 else
   echo "Installing Homebrew..." | tee -a "$LOG_FILE"
@@ -183,7 +183,7 @@ echo "Installing Ansible via Homebrew..." | tee -a "$LOG_FILE"
 run_and_log brew install ansible
 
 # Check if we're in "prereqs only" mode
-if [ "$PREREQS_ONLY" = true ]; then
+if [[ "$PREREQS_ONLY" = true ]]; then
   echo "Prerequisites installation complete." | tee -a "$LOG_FILE"
   echo "Skipping Ansible playbook execution as requested (-p flag)." | tee -a "$LOG_FILE"
   exit 0
@@ -211,17 +211,17 @@ echo "Configured Ansible logging to: $LOG_FILE" | tee -a "$LOG_FILE"
 
 # Run the playbook with increased verbosity for better progress tracking
 echo "Running Ansible playbook: $PLAYBOOK_FILE" | tee -a "$LOG_FILE"
-if [ -n "$VERBOSITY" ]; then
+if [[ -n "$VERBOSITY" ]]; then
   echo "Using verbosity level: $VERBOSITY" | tee -a "$LOG_FILE"
 fi
 
 # Check vars.yaml for git_user_email if not provided via command line
-if [ -z "$GIT_EMAIL" ]; then
+if [[ -z "$GIT_EMAIL" ]]; then
   # Check if git_user_email is defined in vars.yaml
   if grep -q "^git_user_email:" vars.yaml; then
     # Check if git_user_email is empty in vars.yaml
     EMAIL_VALUE=$(grep "^git_user_email:" vars.yaml | awk -F': ' '{print $2}' | xargs)
-    if [ -z "$EMAIL_VALUE" ] || [ "$EMAIL_VALUE" = '""' ] || [ "$EMAIL_VALUE" = "''" ]; then
+    if [[ -z "$EMAIL_VALUE" ]] || [[ "$EMAIL_VALUE" = '""' ]] || [[ "$EMAIL_VALUE" = "''" ]]; then
       echo "Note: Git email is not provided via command line and is empty in vars.yaml" | tee -a "$LOG_FILE"
       echo "Git email configuration will be skipped during setup" | tee -a "$LOG_FILE"
     fi
@@ -237,11 +237,11 @@ json_escape() {
 }
 
 EXTRA_VARS=""
-if [ -n "$GIT_EMAIL" ]; then
+if [[ -n "$GIT_EMAIL" ]]; then
   echo "Using provided Git email: $GIT_EMAIL" | tee -a "$LOG_FILE"
   EXTRA_VARS="\"git_user_email\": \"$(json_escape "$GIT_EMAIL")\""
 fi
-if [ -n "$GIT_NAME" ]; then
+if [[ -n "$GIT_NAME" ]]; then
   echo "Using provided Git name: $GIT_NAME" | tee -a "$LOG_FILE"
   EXTRA_VARS="${EXTRA_VARS:+$EXTRA_VARS, }\"git_user_name\": \"$(json_escape "$GIT_NAME")\""
 fi
@@ -251,15 +251,15 @@ fi
 # is executable, so ansible-playbook runs it and uses its stdout
 # (the password from the keychain) as the become password.
 BECOME_ARGS=()
-if [ "$CI_MODE" != true ]; then
+if [[ "$CI_MODE" != true ]]; then
   BECOME_ARGS=(--become-password-file "$ASKPASS_SCRIPT")
 fi
 
-if [ -n "$EXTRA_VARS" ]; then
-  /opt/homebrew/bin/ansible-playbook $VERBOSITY "${BECOME_ARGS[@]}" \
+if [[ -n "$EXTRA_VARS" ]]; then
+  /opt/homebrew/bin/ansible-playbook $VERBOSITY ${BECOME_ARGS[@]+"${BECOME_ARGS[@]}"} \
     --extra-vars "{$EXTRA_VARS}" "$PLAYBOOK_FILE"
 else
-  /opt/homebrew/bin/ansible-playbook $VERBOSITY "${BECOME_ARGS[@]}" "$PLAYBOOK_FILE"
+  /opt/homebrew/bin/ansible-playbook $VERBOSITY ${BECOME_ARGS[@]+"${BECOME_ARGS[@]}"} "$PLAYBOOK_FILE"
 fi
 
 echo "Setup complete." | tee -a "$LOG_FILE"

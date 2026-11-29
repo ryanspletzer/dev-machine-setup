@@ -2,6 +2,8 @@
 # assert.sh
 # Shared helpers for the post-integration verify scripts.
 # Source this, run check/check_equal assertions, then call finish.
+# Sourced only, never executed: set -e/-u and exit policy are left to the caller
+# (verify.sh sets `set -eu`); finish() exits the caller with 1 on failures.
 
 FAILURES=0
 

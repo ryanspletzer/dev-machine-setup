@@ -1,4 +1,6 @@
-#!/bin/bash
+#!/usr/bin/env bash
+
+set -euo pipefail
 
 echo "This script is intended to be run on Fedora systems to customize settings."
 echo "You can add your own custom commands here."

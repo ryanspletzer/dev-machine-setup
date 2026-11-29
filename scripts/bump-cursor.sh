@@ -1,4 +1,4 @@
-#!/bin/sh
+#!/usr/bin/env bash
 # bump-cursor.sh
 # Refreshes the pinned Cursor AppImage url and sha256 checksum across every
 # vars.yaml that installs Cursor (ubuntu/debian/fedora and their examples).
@@ -12,7 +12,7 @@
 # Usage: scripts/bump-cursor.sh
 # Run from anywhere; paths resolve relative to the repo root.
 
-set -e
+set -euo pipefail
 
 api_url='https://cursor.com/api/download?platform=linux-x64&releaseTrack=stable'
 
@@ -41,7 +41,7 @@ response=$(curl -fsSL "$api_url")
 download_url=$(printf '%s' "$response" | json_field downloadUrl)
 version=$(printf '%s' "$response" | json_field version)
 
-if [ -z "$download_url" ] || [ -z "$version" ]; then
+if [[ -z "$download_url" ]] || [[ -z "$version" ]]; then
   echo "Error: could not parse downloadUrl/version from API response" >&2
   exit 1
 fi
@@ -50,7 +50,7 @@ echo "Latest stable: $version"
 echo "URL: $download_url"
 
 current_url=$(sed -n 's|^ *url: "\(https://downloads\.cursor\.com[^"]*\)"$|\1|p' "$1")
-if [ "$current_url" = "$download_url" ] && grep -q '^    checksum: "sha256:' "$1"; then
+if [[ "$current_url" = "$download_url" ]] && grep -q '^    checksum: "sha256:' "$1"; then
   echo "Already pinned to the latest stable with a checksum; nothing to do."
   exit 0
 fi

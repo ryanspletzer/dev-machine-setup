@@ -1,7 +1,8 @@
 #!/bin/sh
 # verify.sh
 # Post-integration verification for macOS setup
-set -e
+# Stays POSIX sh: runs in minimal CI containers and sources the POSIX assert library.
+set -eu
 
 # shellcheck source=tests/lib/assert.sh
 . "$(dirname "$0")/../lib/assert.sh"
