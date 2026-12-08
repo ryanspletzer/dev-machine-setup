@@ -140,7 +140,7 @@ dnf_packages:
   - name: docker-ce
   - name: docker-ce-cli
   - name: docker-compose-plugin
-  - name: dotnet-sdk-9.0
+  - name: dotnet-sdk-11.0
   - name: ffmpeg-free
   - name: fzf
   - name: gh
