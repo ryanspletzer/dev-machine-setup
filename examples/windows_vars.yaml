@@ -370,6 +370,10 @@ custom_commands:
   # Install Git LFS
   - Write-Output "Installing Git LFS..."
   - git lfs install
+  # Dependency cool-down: nuget.org packages must be 72 hours old
+  # (needs .NET SDK 11.0.100 or later)
+  - Write-Output -InputObject "Setting the 72-hour NuGet cool-down on nuget.org..."
+  - dotnet nuget update source nuget.org --min-publish-age-hours 72
   # Enable these features if you want to use WSL 1 or 2
   - Write-Output -InputObject "Enabling Windows features for WSL..."
   - Enable-WindowsOptionalFeature -FeatureName VirtualMachinePlatform -Online -NoRestart

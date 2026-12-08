@@ -618,6 +618,10 @@ custom_commands_user:
   - ln -sfn ~/.config/iterm2/DynamicProfiles/Default.json ~/Library/Application\ Support/iTerm2/DynamicProfiles/Default.json
   # Set the Dynamic Profile as the default
   - defaults write com.googlecode.iterm2 "Default Bookmark Guid" -string "73B7EAE3-0AF4-467E-9B9C-BDFA2185DAB3"
+  # Dependency cool-down: nuget.org packages must be 72 hours old
+  # (needs .NET SDK 11.0.100 or later)
+  - echo "Setting the 72-hour NuGet cool-down on nuget.org..."
+  - dotnet nuget update source nuget.org --min-publish-age-hours 72
   # Example: Dark mode
   # - defaults write -g AppleInterfaceStyle Dark
   # Example: Key repeat settings

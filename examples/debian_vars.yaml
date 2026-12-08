@@ -155,7 +155,7 @@ apt_packages:
   - name: docker-ce
   - name: docker-ce-cli
   - name: docker-compose-plugin
-  - name: dotnet-sdk-9.0
+  - name: dotnet-sdk-11.0
   - name: ffmpeg
   - name: fzf
   - name: gh
@@ -513,6 +513,13 @@ custom_commands_user:
     description: Install Bicep CLI via Azure CLI
   - command: az config set auto-upgrade.enable=yes
     description: Enable automatic upgrades for Azure CLI
+  # Dependency cool-down: nuget.org packages must be 72 hours old.
+  # The flag needs .NET SDK 11.0.100 or later; older SDKs skip with a message.
+  - command: >-
+      if dotnet nuget update source --help | grep -q -- --min-publish-age-hours;
+      then dotnet nuget update source nuget.org --min-publish-age-hours 72;
+      else echo "NuGet cool-down not set: needs .NET SDK 11.0.100 or later"; fi
+    description: Set the 72-hour NuGet cool-down on nuget.org
 
 # These commands will be executed with elevated privileges (sudo)
 custom_commands_elevated:
