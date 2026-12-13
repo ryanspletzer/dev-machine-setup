@@ -11,6 +11,7 @@ homebrew_taps:
   - azure/functions
   - hashicorp/tap
   - microsoft/git
+  - microsoft/sysinternalstap
   - oven-sh/bun
   - teamookla/speedtest
 
@@ -21,6 +22,7 @@ homebrew_casks:
   - brave-browser
   - chatgpt
   - citrix-workspace
+  - claude
   - claude-code
   - claude-code@latest
   - codex
@@ -39,6 +41,7 @@ homebrew_casks:
   - ghostty
   - git-credential-manager
   - google-chrome
+  - grok-build-app
   - gstreamer-runtime
   - handy
   - iterm2
@@ -72,6 +75,7 @@ homebrew_casks:
   # Doesn't work without Rosetta 2
   # - yubico-yubikey-manager
   - zoom
+  - zoomit
   - zulu
 
 homebrew_formulae:
@@ -99,6 +103,7 @@ homebrew_formulae:
   - chruby
   - chruby-fish
   - cmake
+  - devcontainer
   - direnv
   - docker-completion
   - dockerfile-language-server
