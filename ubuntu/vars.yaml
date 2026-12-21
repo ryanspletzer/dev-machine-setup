@@ -221,12 +221,12 @@ apt_packages:
   - name: bridge-utils
   - name: libvirt-clients
   - name: libvirt-daemon-system
-  - name: qemu-kvm
   - name: qemu-system
-  - name: qemu-user-static
   - name: qemu-utils
   - name: snapd
   - name: virt-manager
+  # Ubuntu 26.04 replaced qemu-user-static with qemu-user-binfmt
+  - name: "{{ 'qemu-user-binfmt' if ansible_distribution_version is version('26.04', '>=') else 'qemu-user-static' }}"
   # HashiCorp tools
   - name: terraform
   - name: vault
