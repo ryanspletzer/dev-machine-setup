@@ -119,7 +119,14 @@ jobs:
           chmod 700 ./setup.sh
           ./setup.sh -c -e ci-test@example.com -n "CI Test User"
 
+  # The production choco list no longer fits on one hosted runner's disk, so
+  # it is split: "apps" installs the standalone applications (plus git, which
+  # setup needs), "core" installs everything else.
   canary-windows:
+    strategy:
+      fail-fast: false
+      matrix:
+        shard: [core, apps]
     runs-on: windows-latest
     timeout-minutes: 300
     steps:
@@ -152,8 +159,10 @@ jobs:
       # Correctness-driven exclusions, not size-driven: run-4 timing showed
       # the big packages are cheap (office 4m, SSMS 9.5m); these four cannot
       # install on a hosted runner or are broken upstream.
-      - name: Exclude packages that cannot install on a hosted runner
+      - name: Select this shard's packages
         shell: pwsh
+        env:
+          SHARD: ${{ matrix.shard }}
         run: |
           $exclude = @(
             'gnupg'            # installer hangs headless until choco's 45-min timeout
@@ -161,15 +170,41 @@ jobs:
             'awssamcli'        # MSI error 1603 on the runner image (pending-reboot class)
             'windows-app-sdk'  # upstream checksum mismatch as of 2026-07-15; re-include when fixed
           )
+          # Nothing else depends on these, so they can be installed on their own
+          $apps = @(
+            'citrix-workspace'
+            'drawio'
+            'fiddler'
+            'firefox'
+            'googlechrome'
+            'microsoftazurestorageexplorer'
+            'office365business'
+            'qemu'
+            'rsat'
+            'servicebusexplorer'
+            'slack'
+            'sql-server-management-studio'
+            'zoom'
+          )
           $out = New-Object System.Collections.Generic.List[string]
+          $section = ''
           $skip = $false
           foreach ($line in Get-Content windows/vars.yaml) {
-            if ($line -match '^  - name: (\S+)') { $skip = $exclude -contains $Matches[1] }
+            if ($line -match '^([a-z_]+):') { $section = $Matches[1]; $skip = $false }
             elseif ($line -match '^\S') { $skip = $false }
+            elseif ($section -eq 'choco_packages' -and $line -match '^  - name: (\S+)') {
+              $name = $Matches[1]
+              $inShard = if ($env:SHARD -eq 'apps') { $name -eq 'git' -or $apps -contains $name } else { $apps -notcontains $name }
+              $skip = -not $inShard -or $exclude -contains $name
+            }
+            # The other package lists are covered by the core shard
+            elseif ($env:SHARD -eq 'apps' -and $section -match '_(modules|packages|tools|extensions)$' -and $section -ne 'choco_packages') {
+              $skip = $true
+            }
             if (-not $skip) { $out.Add($line) }
           }
           Set-Content -Path windows/vars.yaml -Value $out
-          Write-Host "Excluded: $($exclude -join ', ')"
+          Write-Host "Shard $($env:SHARD), excluded: $($exclude -join ', ')"
 
       # Windows PowerShell 5.1 — same rationale as the integration job:
       # a fresh Windows 11 machine bootstraps from stock 5.1.
