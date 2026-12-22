@@ -82,11 +82,13 @@ Describe 'Get-ChocoPackageName' {
 choco_packages:
   - name: git
     parameters: /WindowsTerminal /NoShellIntegration
+  - name: googlechrome
+    ignore_checksums: true
   - name: jq
   - name: vscode-insiders
     prerelease: true
 '@
-        Get-ChocoPackageName -Path $path | Should -Be @('git', 'jq', 'vscode-insiders')
+        Get-ChocoPackageName -Path $path | Should -Be @('git', 'googlechrome', 'jq', 'vscode-insiders')
     }
 
     It 'stops at the next top-level key' {

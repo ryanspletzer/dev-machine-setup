@@ -24,6 +24,10 @@
         },
         "prerelease": {
           "type": "boolean"
+        },
+        "ignore_checksums": {
+          "type": "boolean",
+          "description": "Passes --ignore-checksums to choco install"
         }
       }
     }
