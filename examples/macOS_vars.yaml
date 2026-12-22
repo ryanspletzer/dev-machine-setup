@@ -88,7 +88,6 @@ homebrew_formulae:
   - awscli
   - azure-cli
   - azure-functions-core-tools@4
-  - basedpyright
   - bash
   - bash-completion
   - bash-git-prompt
@@ -167,6 +166,7 @@ homebrew_formulae:
   - tlrc
   - tmux
   - tree-sitter-cli
+  - ty
   - typescript-language-server
   - uv
   - vscode-langservers-extracted
