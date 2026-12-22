@@ -118,7 +118,8 @@ custom_commands_user:
 ### Chocolatey Packages
 
 Windows uses objects with a `name` key (required)
-plus optional `parameters` and `prerelease` keys:
+plus optional `parameters`, `prerelease` and `ignore_checksums` keys
+(`ignore_checksums: true` skips Chocolatey's checksum check of the download):
 
 ```yaml
 # Applications and tools via Chocolatey

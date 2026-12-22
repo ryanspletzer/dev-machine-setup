@@ -6,6 +6,7 @@
 # name is required input.
 # But also _sometimes you_ want to override install parameters -- ex. see Git below.
 # You may want to allow for prerelease versions of packages, in which case you can set prerelease: true
+# ignore_checksums: true skips Chocolatey's checksum check of the download; use it only where needed.
 choco_packages:
   - name: awscli
   - name: awssamcli
@@ -31,10 +32,11 @@ choco_packages:
     parameters: /WindowsTerminal /NoShellIntegration
   - name: gnupg
   - name: go
-  # # May have a warning about not being signed...
-  # # The Chrome setup process is weird.
-  # # https://community.chocolatey.org/packages/GoogleChrome
+  # Google replaces the installer at an unversioned URL, so the package's
+  # pinned checksum is usually out of date and the install fails without this
+  # https://community.chocolatey.org/packages/GoogleChrome
   - name: googlechrome
+    ignore_checksums: true
   - name: ilspy
   - name: jq
   - name: maven

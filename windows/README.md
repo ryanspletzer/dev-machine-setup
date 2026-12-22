@@ -106,6 +106,7 @@ Applications and tools installed via Chocolatey. Each entry has:
 - `name`: Package name (required)
 - `parameters`: Optional installation parameters (e.g., `/WindowsTerminal`)
 - `prerelease`: Optional boolean to allow prerelease versions
+- `ignore_checksums`: Optional boolean to skip Chocolatey's checksum check of the download
 
 ```yaml
 choco_packages:

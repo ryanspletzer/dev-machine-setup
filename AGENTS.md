@@ -48,7 +48,7 @@ Package lists are flat YAML arrays grouped by category:
 - **macOS** uses flat string arrays for `homebrew_formulae` and `homebrew_casks`.
   All other platforms use objects with a `name` key.
 - **Windows `choco_packages`** objects support additional
-  `parameters` and `prerelease` keys beyond `name`.
+  `parameters`, `prerelease` and `ignore_checksums` keys beyond `name`.
 - **Windows `custom_commands`** is a single list (not split into user/elevated)
   since the script already runs as Administrator.
 - **Ubuntu** has additional `external_apt_repositories` (deb822 format)

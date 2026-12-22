@@ -300,6 +300,10 @@ if ($chocoPackages -and $chocoPackages.Count -gt 0) {
             $chocoInstallCommandArgs += "--prerelease"
         }
 
+        if ($package.ignore_checksums) {
+            $chocoInstallCommandArgs += "--ignore-checksums"
+        }
+
         if (-not [string]::IsNullOrWhiteSpace($package.parameters)) {
             $chocoInstallCommandArgs += "--parameters", "'`"$($package.parameters)`"'"
         }
