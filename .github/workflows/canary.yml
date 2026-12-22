@@ -206,6 +206,27 @@ jobs:
           Set-Content -Path windows/vars.yaml -Value $out
           Write-Host "Shard $($env:SHARD), excluded: $($exclude -join ', ')"
 
+      # The runner image ships Azure CLI installed outside Chocolatey, and the
+      # choco azure-cli MSI has failed with error 1603 on every run. Remove the
+      # preinstalled copy so the package installs as it would on a new machine.
+      - name: Remove the preinstalled Azure CLI
+        if: matrix.shard == 'core'
+        shell: pwsh
+        run: |
+          $keys = @(
+            'HKLM:\SOFTWARE\Microsoft\Windows\CurrentVersion\Uninstall\*'
+            'HKLM:\SOFTWARE\WOW6432Node\Microsoft\Windows\CurrentVersion\Uninstall\*'
+          )
+          $installed = @(Get-ItemProperty -Path $keys -ErrorAction SilentlyContinue |
+            Where-Object { $_.DisplayName -like 'Microsoft Azure CLI*' })
+          if ($installed.Count -eq 0) { Write-Host 'Azure CLI is not preinstalled.' }
+          foreach ($app in $installed) {
+            Write-Host "Removing $($app.DisplayName) $($app.DisplayVersion) $($app.PSChildName)"
+            $proc = Start-Process -FilePath msiexec.exe -ArgumentList '/x', $app.PSChildName, '/qn', '/norestart' -Wait -PassThru
+            Write-Host "msiexec exit code: $($proc.ExitCode)"
+            if ($proc.ExitCode -notin 0, 3010) { exit $proc.ExitCode }
+          }
+
       # Windows PowerShell 5.1 — same rationale as the integration job:
       # a fresh Windows 11 machine bootstraps from stock 5.1.
       - name: Run setup with production vars.yaml
