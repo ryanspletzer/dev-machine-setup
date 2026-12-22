@@ -85,7 +85,7 @@ external_apt_repositories:
     architectures: "{{ deb_architecture }}"
   # Git latest stable releases
   - name: git-core
-    signed_by: https://keyserver.ubuntu.com/pks/lookup?op=get&search=0xE1DD270288B4E6030699E45FA1715D88E1DF1F24
+    signed_by: https://keyserver.ubuntu.com/pks/lookup?op=get&search=0xF911AB184317630C59970973E363C90F8F1B6217
     uris: https://ppa.launchpadcontent.net/git-core/ppa/ubuntu
     suites: "{{ ansible_distribution_release }}"
     components: main
@@ -110,8 +110,9 @@ external_apt_repositories:
     suites: "{{ ansible_distribution_release }}"
     components: main
     architectures: "{{ deb_architecture }}"
+  # Microsoft signs this repository with its 2025 key from Ubuntu 26.04 on
   - name: microsoft
-    signed_by: https://packages.microsoft.com/keys/microsoft.asc
+    signed_by: "https://packages.microsoft.com/keys/{{ 'microsoft-2025' if ansible_distribution_version is version('26.04', '>=') else 'microsoft' }}.asc"
     uris: "https://packages.microsoft.com/repos/microsoft-ubuntu-{{ ansible_distribution_release }}-prod"
     suites: "{{ ansible_distribution_release }}"
     components: main
@@ -139,12 +140,6 @@ external_apt_repositories:
     architectures: "{{ deb_architecture }}"
     supported_architectures:
       - amd64
-  - name: yubico
-    signed_by: "https://keyserver.ubuntu.com/pks/lookup?op=get&options=mr&exact=on&search=0x3653E21064B19D134466702E43D5C49532CBA1A9"
-    uris: https://ppa.launchpadcontent.net/yubico/stable/ubuntu
-    suites: "{{ ansible_distribution_release }}"
-    components: main
-    architectures: "{{ deb_architecture }}"
   # Visual Studio Code repository
   - name: vscode
     signed_by: https://packages.microsoft.com/keys/microsoft.asc
@@ -226,12 +221,12 @@ apt_packages:
   - name: bridge-utils
   - name: libvirt-clients
   - name: libvirt-daemon-system
-  - name: qemu-kvm
   - name: qemu-system
-  - name: qemu-user-static
   - name: qemu-utils
   - name: snapd
   - name: virt-manager
+  # Ubuntu 26.04 replaced qemu-user-static with qemu-user-binfmt
+  - name: "{{ 'qemu-user-binfmt' if ansible_distribution_version is version('26.04', '>=') else 'qemu-user-static' }}"
   # HashiCorp tools
   - name: terraform
   - name: vault

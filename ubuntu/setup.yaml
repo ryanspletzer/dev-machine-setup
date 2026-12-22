@@ -75,6 +75,17 @@
         - system
         - architecture
 
+    # Machines set up earlier still list the Yubico PPA, which has no release
+    # for Ubuntu 26.04 and would fail the cache update
+    - name: Remove the retired Yubico PPA
+      ansible.builtin.file:
+        path: /etc/apt/sources.list.d/yubico.sources
+        state: absent
+      become: true
+      tags:
+        - apt
+        - repositories
+
     # apt update
     - name: Update APT cache
       ansible.builtin.apt:
