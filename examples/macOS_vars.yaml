@@ -28,7 +28,6 @@ homebrew_casks:
   - codex
   - comet
   - copilot-cli
-  - cursor
   - cursor-cli
   - docker-desktop
   - dotnet-sdk

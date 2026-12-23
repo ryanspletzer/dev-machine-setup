@@ -69,7 +69,8 @@ Package lists are flat YAML arrays grouped by category:
 - **Ubuntu/Debian/Fedora** support `appimage_packages` for generic AppImage installation.
   Each entry has `name`, `url`, and optional fields (`comment`, `categories`,
   `mime_types`, `no_sandbox`, `checksum`, `supported_architectures`).
-  Cursor is installed this way on Linux; macOS uses Homebrew cask `cursor`,
+  Cursor is installed this way on Linux; macOS uses Homebrew cask `grok-build-app`
+  (Cursor was renamed Grok Build; the cask still links the `cursor` command),
   Windows uses Chocolatey `cursoride`.
   All platforms reuse the `vscode_extensions` list for Cursor extension installation.
 - **`uv_tools`** installs Python CLI tools via `uv tool install`.
