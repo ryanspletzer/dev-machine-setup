@@ -581,12 +581,12 @@ custom_commands_user:
   - mkdir -p ~/.terminfo/67 ~/.terminfo/78
   - 'cp "$(brew --prefix)"/Caskroom/ghostty/*/Ghostty.app/Contents/Resources/terminfo/78/xterm-ghostty ~/.terminfo/78/'
   - 'cp "$(brew --prefix)"/Caskroom/ghostty/*/Ghostty.app/Contents/Resources/terminfo/67/ghostty ~/.terminfo/67/'
-  # Clone powershell-style skill repo
-  - echo "Cloning powershell-style Claude Code skill..."
-  - "if [ ! -d ~/git/powershell-style ]; then mkdir -p ~/git && git clone https://github.com/ryanspletzer/powershell-style.git ~/git/powershell-style; fi"
-  # Symlink powershell-style skill into Claude Code skills
-  - echo "Linking powershell-style skill..."
-  - "mkdir -p ~/.claude/skills && ln -sfn ~/git/powershell-style ~/.claude/skills/powershell-style"
+  # Install the agent-plugins marketplace plugins (powershell-style, pr-flow,
+  # house-baseline, dep-hygiene) in every installed agent CLI. The script ships
+  # with the home dotfiles, so this is skipped until they are in place, and a
+  # CLI that still needs its first sign-in reports FAILED: rerun it afterwards.
+  - echo "Syncing agent plugins across the agent CLIs..."
+  - "if [ -f ~/.agents/skills/sync-agent-plugins/scripts/sync_agent_plugins.py ]; then uv run --script ~/.agents/skills/sync-agent-plugins/scripts/sync_agent_plugins.py --apply; fi"
   # Clone Humanizer Claude Code Skill
   - echo "Clonging humanizer Claude Code skill..."
   - "git clone https://github.com/blader/humanizer.git ~/.claude/skills/humanizer"
