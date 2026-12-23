@@ -14,12 +14,12 @@ homebrew_taps:
 
 homebrew_casks:
   - citrix-workspace
-  - cursor
   - docker-desktop
   - drawio
   - firefox
   - git-credential-manager
   - google-chrome
+  - grok-build-app
   - iterm2
   - microsoft-azure-storage-explorer
   - microsoft-edge
