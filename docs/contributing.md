@@ -227,7 +227,7 @@ homebrew_formulae:
 
 # Use descriptive comments
 vscode_extensions:
-  - github.copilot          # AI-powered code completion
+  - github.copilot-chat     # AI-powered code completion
   - ms-python.python        # Python language support
 ```
 

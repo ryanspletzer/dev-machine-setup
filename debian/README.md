@@ -129,7 +129,7 @@ uv_tools:
 # VS Code extensions
 vscode_extensions:
   - ms-vscode.powershell
-  - github.copilot
+  - github.copilot-chat
 ```
 
 ### WSL Specific Settings
