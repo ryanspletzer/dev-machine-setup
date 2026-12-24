@@ -245,7 +245,7 @@ homebrew_formulae:
 
 # Example: Adding a VS Code extension (same across all platforms)
 vscode_extensions:
-  - github.copilot
+  - github.copilot-chat
   - ms-python.python
   - your.new-extension  # Add this line
 ```

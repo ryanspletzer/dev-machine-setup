@@ -377,8 +377,6 @@ vscode_extensions:
   - esbenp.prettier-vscode
   # Solution Explorer
   - fernandoescolar.vscode-solution-explorer
-  # GitHub Copilot
-  - github.copilot
   # GitHub Copilot Chat
   - github.copilot-chat
   # GitHub Actions

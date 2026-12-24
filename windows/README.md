@@ -212,7 +212,7 @@ Extensions to install in VS Code:
 ```yaml
 vscode_extensions:
   - ms-vscode.powershell
-  - github.copilot
+  - github.copilot-chat
   # etc.
 ```
 

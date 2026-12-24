@@ -481,7 +481,6 @@ Extensions use the same format across all platforms:
 ```yaml
 vscode_extensions:
   # GitHub integration
-  - github.copilot                # GitHub Copilot
   - github.copilot-chat          # Copilot Chat
   - github.vscode-pull-request-github # PR management
 
@@ -733,7 +732,7 @@ homebrew_formulae:
 
 # Document why packages are included
 vscode_extensions:
-  - github.copilot   # AI coding assistance for team productivity
+  - github.copilot-chat # AI coding assistance for team productivity
   - ms-python.python # Python development support
 ```
 

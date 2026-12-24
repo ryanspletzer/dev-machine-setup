@@ -133,7 +133,7 @@ But all platforms provide:
 
 ```yaml
 vscode_extensions:
-  - github.copilot
+  - github.copilot-chat
   - ms-python.python
   - golang.go
 ```
