@@ -375,6 +375,8 @@ vscode_extensions:
   - 4ops.packer
   # Project Manager
   - alefragnani.project-manager
+  # Claude Code
+  - anthropic.claude-code
   # Swagger Viewer
   - arjun.swagger-viewer
   # CloudFormation Linter
@@ -395,6 +397,8 @@ vscode_extensions:
   - donjayamanne.githistory
   # GitLens — Git supercharged
   - eamodio.gitlens
+  # EditorConfig
+  - editorconfig.editorconfig
   # Prettier - Code formatter
   - esbenp.prettier-vscode
   # Solution Explorer
