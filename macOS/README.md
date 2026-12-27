@@ -105,11 +105,9 @@ Edit `vars.yaml` to customize which packages get installed:
 ```yaml
 # Homebrew taps (repositories)
 homebrew_taps:
-  - aws/tap
   - azure/bicep
   - azure/functions
   - hashicorp/tap
-  - microsoft/git
 
 # GUI applications
 homebrew_casks:
