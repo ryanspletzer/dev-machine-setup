@@ -135,31 +135,6 @@ chmod 700 ./setup.sh
 
 [Detailed Ubuntu Setup Instructions](./ubuntu/README.md)
 
-### Fedora
-
-1. Clone this repository
-   (or grab a zip download of the repo and copy the contents of the `fedora` directory to somewhere like `~/Downloads` if
-   you don't have git installed yet)
-2. Open Terminal
-3. Navigate to the directory with the `fedora` script contents
-4. Run the setup script:
-
-```bash
-# Copy the contents of the fedora directory to somewhere like Downloads if you don't have git installed yet to clone
-# the repo
-
-# Change to that directory
-cd ~/Downloads
-
-# Allow the setup.sh script to run
-chmod 700 ./setup.sh
-
-# Run the script
-./setup.sh -e your.email@example.com
-```
-
-[Detailed Fedora Setup Instructions](./fedora/README.md)
-
 ### Debian
 
 1. Clone this repository
@@ -184,6 +159,31 @@ chmod 700 ./setup.sh
 ```
 
 [Detailed Debian Setup Instructions](./debian/README.md)
+
+### Fedora
+
+1. Clone this repository
+   (or grab a zip download of the repo and copy the contents of the `fedora` directory to somewhere like `~/Downloads` if
+   you don't have git installed yet)
+2. Open Terminal
+3. Navigate to the directory with the `fedora` script contents
+4. Run the setup script:
+
+```bash
+# Copy the contents of the fedora directory to somewhere like Downloads if you don't have git installed yet to clone
+# the repo
+
+# Change to that directory
+cd ~/Downloads
+
+# Allow the setup.sh script to run
+chmod 700 ./setup.sh
+
+# Run the script
+./setup.sh -e your.email@example.com
+```
+
+[Detailed Fedora Setup Instructions](./fedora/README.md)
 
 ## ⚙️ Customization
 
