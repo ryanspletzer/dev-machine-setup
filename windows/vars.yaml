@@ -9,14 +9,13 @@
 # ignore_checksums: true skips Chocolatey's checksum check of the download; use it only where needed.
 choco_packages:
   - name: awscli
-  - name: awssamcli
   - name: azure-cli
   - name: azure-functions-core-tools
   - name: bicep
   - name: bun
   - name: citrix-workspace
   - name: cursoride
-  - name: docker
+  - name: docker-desktop
   - name: dotnet-sdk
   # dotnetcore-sdk is deprecated, use dotnet-sdk instead
   # This is only for .NET Core versions 3 and lower
@@ -67,7 +66,6 @@ choco_packages:
   # - name: visualstudio2022enterprise
   # Required for vscode_extensions
   - name: visualstudiocode
-  - name: windows-app-sdk
   - name: zoom
   - name: zulu
 
@@ -77,8 +75,8 @@ powershell_modules:
   - AWS.Tools.Common
   - Az.Accounts
   - Microsoft.Graph.Authentication
+  - Microsoft.PowerShell.PlatyPS
   - Pester
-  - platyPS
   - posh-git
   # This is pre-installed by the script to import this yaml file
   - powershell-yaml
@@ -97,8 +95,8 @@ windows_powershell_modules:
   # - AWS.Tools.Common
   # - Az.Accounts
   # - Microsoft.Graph.Authentication
+  # - Microsoft.PowerShell.PlatyPS
   # - Pester
-  # - platyPS
   # - posh-git
   # - powershell-yaml
   # - PowerShellBuild
@@ -115,6 +113,7 @@ pipx_packages:
 
 # uv tools
 uv_tools:
+  - aws-sam-cli
   - cfn-lint
   - poetry
   - taskcat
@@ -122,7 +121,6 @@ uv_tools:
 
 npm_global_packages:
   - '@github/copilot'
-  - '@vue/cli'
   - aws-cdk
   - npmrc
   - serverless
@@ -182,10 +180,6 @@ vscode_extensions:
   - golang.go
   # Excel Viewer
   - grapecity.gc-excelviewer
-  # Test Explorer UI
-  - hbenl.vscode-test-explorer
-  # Kusto Syntax Highlighting
-  - josin.kusto-syntax-highlighting
   # DocComment
   - k--kato.docomment
   # Render CRLF
@@ -204,8 +198,6 @@ vscode_extensions:
   - ms-azuretools.vscode-bicep
   # Azure Containers
   - ms-azuretools.vscode-containers
-  # Docker (Microsoft)
-  - ms-azuretools.vscode-docker
   # .NET Dev Kit
   - ms-dotnettools.csdevkit
   # C#
@@ -268,14 +260,8 @@ vscode_extensions:
   - ms-vscode.remote-explorer
   # Remote Server
   - ms-vscode.remote-server
-  # Test Adapter Converter
-  - ms-vscode.test-adapter-converter
   # Live Share
   - ms-vsliveshare.vsliveshare
-  # Azure Resource Manager (ARM) Tools
-  - msazurermtools.azurerm-vscode-tools
-  # Vetur
-  - octref.vetur
   # Indent Rainbow
   - oderwat.indent-rainbow
   # Parallels Desktop
@@ -290,8 +276,6 @@ vscode_extensions:
   - redhat.vscode-commons
   # YAML
   - redhat.vscode-yaml
-  # C# Test Adapter
-  - samirat.csharp-test-adapter
   # SCSS Formatter
   - sibiraj-s.vscode-scss-formatter
   # Code Spell Checker
@@ -310,10 +294,6 @@ vscode_extensions:
   - tyriar.sort-lines
   # Error Lens
   - usernamehw.errorlens
-  # IntelliCode API Usage Examples
-  - visualstudioexptteam.intellicode-api-usage-examples
-  # IntelliCode
-  - visualstudioexptteam.vscodeintellicode
   # Gradle for Java
   - vscjava.vscode-gradle
   # Java Debugger

@@ -389,7 +389,7 @@ homebrew_casks:
 vscode_extensions:
   - hashicorp.terraform
   - ms-kubernetes-tools.vscode-kubernetes-tools
-  - ms-azuretools.vscode-docker
+  - ms-azuretools.vscode-containers
 ```
 
 ## Advanced Customization

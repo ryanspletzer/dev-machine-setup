@@ -177,9 +177,9 @@ powershell_modules:
   - Az.Accounts
   - ExchangeOnlineManagement
   - Microsoft.Graph.Authentication
+  - Microsoft.PowerShell.PlatyPS
   - MSAL.PS
   - Pester
-  - platyPS
   - posh-git
   - powershell-yaml
   - PowerShellBuild
@@ -208,7 +208,6 @@ uv_tools:
 # pnpm_global_packages / bun_global_packages steps and easy to update.
 npm_global_packages:
   - '@github/copilot'
-  - '@vue/cli'
   - aws-cdk
   - azure-functions-core-tools@4
   - bun
@@ -280,10 +279,6 @@ vscode_extensions:
   - golang.go
   # Excel Viewer
   - grapecity.gc-excelviewer
-  # Test Explorer UI
-  - hbenl.vscode-test-explorer
-  # Kusto Syntax Highlighting
-  - josin.kusto-syntax-highlighting
   # DocComment
   - k--kato.docomment
   # Render CRLF
@@ -302,8 +297,6 @@ vscode_extensions:
   - ms-azuretools.vscode-bicep
   # Azure Containers
   - ms-azuretools.vscode-containers
-  # Docker (Microsoft)
-  - ms-azuretools.vscode-docker
   # .NET Dev Kit
   - ms-dotnettools.csdevkit
   # C#
@@ -366,14 +359,8 @@ vscode_extensions:
   - ms-vscode.remote-explorer
   # Remote Server
   - ms-vscode.remote-server
-  # Test Adapter Converter
-  - ms-vscode.test-adapter-converter
   # Live Share
   - ms-vsliveshare.vsliveshare
-  # Azure Resource Manager (ARM) Tools
-  - msazurermtools.azurerm-vscode-tools
-  # Vetur
-  - octref.vetur
   # Indent Rainbow
   - oderwat.indent-rainbow
   # Parallels Desktop
@@ -388,8 +375,6 @@ vscode_extensions:
   - redhat.vscode-commons
   # YAML
   - redhat.vscode-yaml
-  # C# Test Adapter
-  - samirat.csharp-test-adapter
   # SCSS Formatter
   - sibiraj-s.vscode-scss-formatter
   # Code Spell Checker
@@ -408,10 +393,6 @@ vscode_extensions:
   - tyriar.sort-lines
   # Error Lens
   - usernamehw.errorlens
-  # IntelliCode API Usage Examples
-  - visualstudioexptteam.intellicode-api-usage-examples
-  # IntelliCode
-  - visualstudioexptteam.vscodeintellicode
   # Gradle for Java
   - vscjava.vscode-gradle
   # Java Debugger
