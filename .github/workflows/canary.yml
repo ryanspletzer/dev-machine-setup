@@ -157,7 +157,7 @@ jobs:
           Get-PSDrive -Name C | Format-Table -Property Used, Free -AutoSize
 
       # Correctness-driven exclusions, not size-driven: run-4 timing showed
-      # the big packages are cheap (office 4m, SSMS 9.5m); these four cannot
+      # the big packages are cheap (office 4m, SSMS 9.5m); these cannot
       # install on a hosted runner or are broken upstream.
       - name: Select this shard's packages
         shell: pwsh
@@ -167,8 +167,6 @@ jobs:
           $exclude = @(
             'gnupg'            # installer hangs headless until choco's 45-min timeout
             'nvm'              # its nvm.install dependency hangs the same way
-            'awssamcli'        # MSI error 1603 on the runner image (pending-reboot class)
-            'windows-app-sdk'  # upstream checksum mismatch as of 2026-07-15; re-include when fixed
           )
           # Nothing else depends on these, so they can be installed on their own
           $apps = @(

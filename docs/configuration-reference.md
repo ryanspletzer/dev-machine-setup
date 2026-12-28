@@ -49,7 +49,6 @@ install_rosetta: false            # Set to true to install Rosetta 2
 ```yaml
 # Homebrew package repositories
 homebrew_taps:
-  - aws/tap                        # AWS CLI tools
   - azure/bicep                    # Azure Bicep tools
   - hashicorp/tap                  # HashiCorp tools
 
@@ -150,7 +149,6 @@ windows_powershell_modules:
 # Node.js global packages (installed via npm after Node.js)
 npm_global_packages:
   - aws-cdk                       # AWS CDK toolkit
-  - '@vue/cli'                    # Vue CLI
   - serverless                    # Serverless framework
 ```
 
@@ -491,7 +489,7 @@ vscode_extensions:
   - ms-dotnettools.csharp        # C#
 
   # Development tools
-  - ms-azuretools.vscode-docker  # Docker support
+  - ms-azuretools.vscode-containers  # Docker support
   - hashicorp.terraform          # Terraform
   - ms-kubernetes-tools.vscode-kubernetes-tools # Kubernetes
 
