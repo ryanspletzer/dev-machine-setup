@@ -49,7 +49,8 @@ The setup is platform-specific but provides a similar set of tools across macOS,
 
 - **Version Control**: Git, Git LFS
 - **Editors & IDEs**: Visual Studio Code with extensions
-- **Package Managers**: Homebrew (macOS), Chocolatey (Windows), APT (Ubuntu/Debian), DNF (Fedora)
+- **Package Managers**: Homebrew (macOS), Chocolatey (Windows), APT and Snap (Ubuntu), APT and Flatpak (Debian),
+  DNF and Flatpak (Fedora)
 - **Languages & Runtimes**: Python, Node.js, .NET SDK, etc.
 - **Cloud Tools**: AWS CLI, Azure CLI, Terraform, etc.
 - **Containers**: Docker
