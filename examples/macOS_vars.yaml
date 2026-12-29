@@ -298,10 +298,6 @@ vscode_extensions:
   - mikestead.dotenv
   # Swagger Doc Viewer
   - mimarec.swagger-doc-viewer
-  # GitHub Copilot for Azure
-  - ms-azuretools.vscode-azure-github-copilot
-  # Azure MCP Server
-  - ms-azuretools.vscode-azure-mcp-server
   # Azure Functions
   - ms-azuretools.vscode-azurefunctions
   # Azure Resource Groups
@@ -316,8 +312,6 @@ vscode_extensions:
   - ms-dotnettools.csdevkit
   # C#
   - ms-dotnettools.csharp
-  # GitHub Copilot upgrade
-  - ms-dotnettools.upgrade-agent
   # .NET Install Tool for Extension Authors
   - ms-dotnettools.vscode-dotnet-runtime
   # Microsoft Edge Tools for VS Code
@@ -362,8 +356,6 @@ vscode_extensions:
   - ms-vscode-remote.vscode-remote-extensionpack
   # CMake Tools
   - ms-vscode.cmake-tools
-  # C/C++ DevTools
-  - ms-vscode.cpp-devtools
   # C/C++ Extension Pack
   - ms-vscode.cpptools
   # C/C++ Extension Pack
@@ -380,16 +372,12 @@ vscode_extensions:
   - ms-vscode.remote-explorer
   # Remote Server
   - ms-vscode.remote-server
-  # Flame Chart Visualizer for JavaScript Profiles
-  - ms-vscode.vscode-js-profile-flame
   # Live Share
   - ms-vsliveshare.vsliveshare
   # Indent Rainbow
   - oderwat.indent-rainbow
   # Codex
   - openai.chatgpt
-  # Codex Audio
-  - openai.codex-audio
   # Parallels Desktop
   - parallelsdesktop.parallels-desktop
   # Thunder Client
@@ -428,8 +416,6 @@ vscode_extensions:
   - tylerleonhardt.vscode-inline-values-powershell
   # Error Lens
   - usernamehw.errorlens
-  # GitHub Copilot modernization
-  - vscjava.migrate-java-to-azure
   # Gradle for Java
   - vscjava.vscode-gradle
   # Java Debugger
