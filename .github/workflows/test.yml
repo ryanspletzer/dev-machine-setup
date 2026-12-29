@@ -86,7 +86,7 @@ jobs:
           version: ${{ env.UV_VERSION }}
           enable-cache: true
           cache-dependency-glob: ""
-          cache-suffix: tools-ansible-${{ env.UV_EXCLUDE_NEWER }}-uv${{ env.UV_VERSION }}
+          cache-suffix: tools-ansible-ruff-${{ env.UV_EXCLUDE_NEWER }}-uv${{ env.UV_VERSION }}
           prune-cache: false
 
       - name: Use cache-only uv on cache hits
@@ -95,6 +95,13 @@ jobs:
 
       - name: YAML lint
         run: uvx yamllint .
+
+      # Config in ruff.toml. The version is pinned so a new ruff release cannot
+      # change findings or formatting unasked; UV_EXCLUDE_NEWER is the cool-down.
+      - name: Lint Python
+        run: |
+          uvx ruff@0.17.6 check .
+          uvx ruff@0.17.6 format --check .
 
       - name: Validate vars.yaml against schemas
         run: |

@@ -1,0 +1,30 @@
+# The house baseline (code-baseline skill, assets/ruff.toml) for this repo's
+# standalone scripts.
+line-length = 100
+target-version = "py311"
+
+[lint]
+select = [
+    "E",   # pycodestyle errors
+    "W",   # pycodestyle warnings
+    "F",   # pyflakes
+    "I",   # isort
+    "B",   # flake8-bugbear
+    "UP",  # pyupgrade
+    "S",   # flake8-bandit
+    "SIM", # flake8-simplify
+    "C4",  # flake8-comprehensions
+    "RUF", # ruff-specific rules
+    "ANN", # flake8-annotations: every function signature is fully type-hinted
+]
+ignore = [
+    # An explicit Any is still a hint; mypy decides where Any is too loose.
+    "ANN401", # typing.Any in a signature
+]
+
+[lint.per-file-ignores]
+"**/tests/*" = [
+    "S101", # assert is expected/idiomatic in test files
+    "S105", # tests use hardcoded demo credentials, not real secrets
+    "S106", # same as above, for keyword-argument-passed credentials
+]
