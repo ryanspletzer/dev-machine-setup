@@ -26,7 +26,7 @@ TOP_LEVEL_KEY = re.compile(r"^([A-Za-z_][A-Za-z0-9_]*):")
 ENTRY = re.compile(r"^  - (?:name:\s*)?(.+?)\s*$")
 
 
-def check_file(path):
+def check_file(path: str) -> list[str]:
     errors = []
     key = None
     prev = None  # (lineno, value) of previous entry in the current group
@@ -64,7 +64,7 @@ def check_file(path):
     return errors
 
 
-def main(paths):
+def main(paths: list[str]) -> int:
     all_errors = []
     for path in paths:
         all_errors.extend(check_file(path))
