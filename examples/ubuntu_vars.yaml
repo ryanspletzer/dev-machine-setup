@@ -378,30 +378,26 @@ vscode_extensions:
   - astral-sh.ty
   # CloudFormation Linter
   - aws-scripting-guy.cform
+  # Markdown Preview Mermaid Support
+  - bierner.markdown-mermaid
   # Ruff
   - charliermarsh.ruff
   # gitignore
   - codezombiech.gitignore
+  # File Change Follower
+  - damianedwards.file-change-follower
   # Markdownlint
   - davidanson.vscode-markdownlint
   # ESLint
   - dbaeumer.vscode-eslint
   # Docker
   - docker.docker
-  # Git Extension Pack
-  - donjayamanne.git-extension-pack
-  # Git History
-  - donjayamanne.githistory
   # GitLens — Git supercharged
   - eamodio.gitlens
   # EditorConfig
   - editorconfig.editorconfig
   # Prettier - Code formatter
   - esbenp.prettier-vscode
-  # Solution Explorer
-  - fernandoescolar.vscode-solution-explorer
-  # GitHub Copilot Chat
-  - github.copilot-chat
   # GitHub Actions
   - github.vscode-github-actions
   # GitHub Pull Requests and Issues
@@ -410,16 +406,14 @@ vscode_extensions:
   - golang.go
   # Excel Viewer
   - grapecity.gc-excelviewer
-  # DocComment
-  - k--kato.docomment
+  # Marp for VS Code
+  - marp-team.marp-vscode
+  # Rainbow CSV
+  - mechatroner.rainbow-csv
   # Render CRLF
   - medo64.render-crlf
   # Git Graph
   - mhutchie.git-graph
-  # Swagger Doc Viewer
-  - mimarec.swagger-doc-viewer
-  # Prettify JSON
-  - mohsen1.prettify-json
   # Azure Functions
   - ms-azuretools.vscode-azurefunctions
   # Azure Resource Groups
@@ -434,6 +428,8 @@ vscode_extensions:
   - ms-dotnettools.csharp
   # .NET Install Tool for Extension Authors
   - ms-dotnettools.vscode-dotnet-runtime
+  # Microsoft Edge Tools for VS Code
+  - ms-edgedevtools.vscode-edge-devtools
   # Kubernetes
   - ms-kubernetes-tools.vscode-kubernetes-tools
   # Data Workspace
@@ -446,10 +442,10 @@ vscode_extensions:
   - ms-mssql.sql-database-projects-vscode
   # Debugpy
   - ms-python.debugpy
-  # isort
-  - ms-python.isort
   # Python
   - ms-python.python
+  # Python Environments
+  - ms-python.vscode-python-envs
   # Jupyter
   - ms-toolsai.jupyter
   # Jupyter Keymap
@@ -492,34 +488,34 @@ vscode_extensions:
   - ms-vsliveshare.vsliveshare
   # Indent Rainbow
   - oderwat.indent-rainbow
+  # Codex
+  - openai.chatgpt
   # Parallels Desktop
   - parallelsdesktop.parallels-desktop
-  # Pester Test Adapter
-  - pspester.pester-test
   # Thunder Client
   - rangav.vscode-thunder-client
+  # Ansible
+  - redhat.ansible
   # Language Support for Java(TM) by Red Hat
   - redhat.java
-  # VSCode Commons
-  - redhat.vscode-commons
+  # XML
+  - redhat.vscode-xml
   # YAML
   - redhat.vscode-yaml
-  # SCSS Formatter
-  - sibiraj-s.vscode-scss-formatter
   # Code Spell Checker
   - streetsidesoftware.code-spell-checker
   # Markdown Table Formatter
   - takumii.markdowntable
-  # Microsoft Teams Toolkit
-  - teamsdevapp.ms-teams-vscode-extension
-  # Adaptive Cards
-  - teamsdevapp.vscode-adaptive-cards
-  # CMake
-  - twxs.cmake
+  # Even Better TOML
+  - tamasfe.even-better-toml
+  # ShellCheck
+  - timonwong.shellcheck
+  # es6-string-html
+  - tobermory.es6-string-html
+  # vscode-pdf
+  - tomoki1207.pdf
   # Inline Values PowerShell
   - tylerleonhardt.vscode-inline-values-powershell
-  # Sort Lines
-  - tyriar.sort-lines
   # Error Lens
   - usernamehw.errorlens
   # Gradle for Java
@@ -540,12 +536,10 @@ vscode_extensions:
   - vsls-contrib.codetour
   # Volar
   - vue.volar
-  # Git Blame
-  - waderyan.gitblame
+  # literally-html
+  - webreflection.literally-html
   # Markdown All in One
   - yzhang.markdown-all-in-one
-  # Open in GitHub
-  - ziyasal.vscode-open-in-github
 
 # Git configuration
 git_user_email: ''  # REQUIRED: Set your email here or pass via command line with -e flag
