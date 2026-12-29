@@ -9,6 +9,7 @@ are read from the raw text so this needs no YAML library.
 
 import re
 import sys
+from pathlib import Path
 
 PAIRS = [
     ("macOS/vars.yaml", "examples/macOS_vars.yaml"),
@@ -23,7 +24,7 @@ TOP_LEVEL_KEY = re.compile(r"^([A-Za-z_][A-Za-z0-9_]*):")
 
 def top_level_keys(path: str) -> set[str]:
     keys = set()
-    with open(path, encoding="utf-8") as handle:
+    with Path(path).open(encoding="utf-8") as handle:
         for line in handle:
             match = TOP_LEVEL_KEY.match(line)
             if match:

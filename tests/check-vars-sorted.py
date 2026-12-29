@@ -15,6 +15,7 @@ custom_commands lists are excluded because their order is execution order.
 
 import re
 import sys
+from pathlib import Path
 
 EXCLUDED_KEYS = {
     "custom_commands",
@@ -31,7 +32,7 @@ def check_file(path: str) -> list[str]:
     key = None
     prev = None  # (lineno, value) of previous entry in the current group
 
-    with open(path, encoding="utf-8") as handle:
+    with Path(path).open(encoding="utf-8") as handle:
         for lineno, raw in enumerate(handle, 1):
             line = raw.rstrip("\n")
 

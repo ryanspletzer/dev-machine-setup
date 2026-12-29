@@ -5,17 +5,22 @@ target-version = "py311"
 
 [lint]
 select = [
-    "E",   # pycodestyle errors
-    "W",   # pycodestyle warnings
-    "F",   # pyflakes
-    "I",   # isort
-    "B",   # flake8-bugbear
-    "UP",  # pyupgrade
-    "S",   # flake8-bandit
-    "SIM", # flake8-simplify
-    "C4",  # flake8-comprehensions
-    "RUF", # ruff-specific rules
-    "ANN", # flake8-annotations: every function signature is fully type-hinted
+    "E",    # pycodestyle errors
+    "W",    # pycodestyle warnings
+    "F",    # pyflakes
+    "I",    # isort
+    "B",    # flake8-bugbear
+    "UP",   # pyupgrade
+    "S",    # flake8-bandit
+    "SIM",  # flake8-simplify
+    "C4",   # flake8-comprehensions
+    "RUF",  # ruff-specific rules
+    "ANN",  # flake8-annotations: every function signature is fully type-hinted
+    "DTZ",  # flake8-datetimez: no naive datetimes
+    "PTH",  # flake8-use-pathlib
+    "PERF", # perflint: needless work in loops
+    "PLE",  # pylint errors
+    "PLW",  # pylint warnings
 ]
 ignore = [
     # An explicit Any is still a hint; ty decides where Any is too loose.
