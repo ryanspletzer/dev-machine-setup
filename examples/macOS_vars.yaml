@@ -22,6 +22,7 @@ homebrew_casks:
   - citrix-workspace
   - claude
   - claude-code@latest
+  - claude-duet
   - codex
   - comet
   - copilot-cli
@@ -101,7 +102,6 @@ homebrew_formulae:
   - direnv
   - dockerfile-language-server
   - elixir
-  - emacs
   - eza
   - fd
   - ffmpeg
@@ -144,7 +144,6 @@ homebrew_formulae:
   - pnpm
   - prettier
   - pyenv-virtualenv
-  - python
   - qemu
   - rip2
   - ripgrep
@@ -222,6 +221,7 @@ pnpm_global_packages:
 
 # bun global packages (installed only if bun is present)
 bun_global_packages:
+  - "@vue/cli"
   - aws-cdk
   - npmrc
   - serverless
@@ -250,18 +250,22 @@ vscode_extensions:
   - astral-sh.ty
   # CloudFormation Linter
   - aws-scripting-guy.cform
+  # es6-string-css
+  - bashmish.es6-string-css
+  # Markdown Preview Mermaid Support
+  - bierner.markdown-mermaid
   # Ruff
   - charliermarsh.ruff
   # gitignore
   - codezombiech.gitignore
+  # File Change Follower
+  - damianedwards.file-change-follower
   # Markdownlint
   - davidanson.vscode-markdownlint
   # ESLint
   - dbaeumer.vscode-eslint
   # Docker
   - docker.docker
-  # Git Extension Pack
-  - donjayamanne.git-extension-pack
   # Git History
   - donjayamanne.githistory
   # GitLens — Git supercharged
@@ -272,8 +276,6 @@ vscode_extensions:
   - esbenp.prettier-vscode
   # Solution Explorer
   - fernandoescolar.vscode-solution-explorer
-  # GitHub Copilot Chat
-  - github.copilot-chat
   # GitHub Actions
   - github.vscode-github-actions
   # GitHub Pull Requests and Issues
@@ -284,14 +286,22 @@ vscode_extensions:
   - grapecity.gc-excelviewer
   # DocComment
   - k--kato.docomment
+  # Marp for VS Code
+  - marp-team.marp-vscode
+  # Rainbow CSV
+  - mechatroner.rainbow-csv
   # Render CRLF
   - medo64.render-crlf
   # Git Graph
   - mhutchie.git-graph
+  # DotENV
+  - mikestead.dotenv
   # Swagger Doc Viewer
   - mimarec.swagger-doc-viewer
-  # Prettify JSON
-  - mohsen1.prettify-json
+  # GitHub Copilot for Azure
+  - ms-azuretools.vscode-azure-github-copilot
+  # Azure MCP Server
+  - ms-azuretools.vscode-azure-mcp-server
   # Azure Functions
   - ms-azuretools.vscode-azurefunctions
   # Azure Resource Groups
@@ -300,12 +310,20 @@ vscode_extensions:
   - ms-azuretools.vscode-bicep
   # Azure Containers
   - ms-azuretools.vscode-containers
+  # Docker
+  - ms-azuretools.vscode-docker
   # .NET Dev Kit
   - ms-dotnettools.csdevkit
   # C#
   - ms-dotnettools.csharp
+  # GitHub Copilot upgrade
+  - ms-dotnettools.upgrade-agent
   # .NET Install Tool for Extension Authors
   - ms-dotnettools.vscode-dotnet-runtime
+  # Microsoft Edge Tools for VS Code
+  - ms-edgedevtools.vscode-edge-devtools
+  # FAST Tagged Template Literals
+  - ms-fast.fast-tagged-templates
   # Kubernetes
   - ms-kubernetes-tools.vscode-kubernetes-tools
   # Data Workspace
@@ -318,10 +336,10 @@ vscode_extensions:
   - ms-mssql.sql-database-projects-vscode
   # Debugpy
   - ms-python.debugpy
-  # isort
-  - ms-python.isort
   # Python
   - ms-python.python
+  # Python Environments
+  - ms-python.vscode-python-envs
   # Jupyter
   - ms-toolsai.jupyter
   # Jupyter Keymap
@@ -344,6 +362,8 @@ vscode_extensions:
   - ms-vscode-remote.vscode-remote-extensionpack
   # CMake Tools
   - ms-vscode.cmake-tools
+  # C/C++ DevTools
+  - ms-vscode.cpp-devtools
   # C/C++ Extension Pack
   - ms-vscode.cpptools
   # C/C++ Extension Pack
@@ -360,20 +380,28 @@ vscode_extensions:
   - ms-vscode.remote-explorer
   # Remote Server
   - ms-vscode.remote-server
+  # Flame Chart Visualizer for JavaScript Profiles
+  - ms-vscode.vscode-js-profile-flame
   # Live Share
   - ms-vsliveshare.vsliveshare
   # Indent Rainbow
   - oderwat.indent-rainbow
+  # Codex
+  - openai.chatgpt
+  # Codex Audio
+  - openai.codex-audio
   # Parallels Desktop
   - parallelsdesktop.parallels-desktop
-  # Pester Test Adapter
-  - pspester.pester-test
   # Thunder Client
   - rangav.vscode-thunder-client
+  # Ansible
+  - redhat.ansible
   # Language Support for Java(TM) by Red Hat
   - redhat.java
   # VSCode Commons
   - redhat.vscode-commons
+  # XML
+  - redhat.vscode-xml
   # YAML
   - redhat.vscode-yaml
   # SCSS Formatter
@@ -382,18 +410,26 @@ vscode_extensions:
   - streetsidesoftware.code-spell-checker
   # Markdown Table Formatter
   - takumii.markdowntable
+  # Even Better TOML
+  - tamasfe.even-better-toml
   # Microsoft Teams Toolkit
   - teamsdevapp.ms-teams-vscode-extension
   # Adaptive Cards
   - teamsdevapp.vscode-adaptive-cards
+  # ShellCheck
+  - timonwong.shellcheck
+  # es6-string-html
+  - tobermory.es6-string-html
+  # vscode-pdf
+  - tomoki1207.pdf
   # CMake
   - twxs.cmake
   # Inline Values PowerShell
   - tylerleonhardt.vscode-inline-values-powershell
-  # Sort Lines
-  - tyriar.sort-lines
   # Error Lens
   - usernamehw.errorlens
+  # GitHub Copilot modernization
+  - vscjava.migrate-java-to-azure
   # Gradle for Java
   - vscjava.vscode-gradle
   # Java Debugger
@@ -412,12 +448,10 @@ vscode_extensions:
   - vsls-contrib.codetour
   # Volar
   - vue.volar
-  # Git Blame
-  - waderyan.gitblame
+  # literally-html
+  - webreflection.literally-html
   # Markdown All in One
   - yzhang.markdown-all-in-one
-  # Open in GitHub
-  - ziyasal.vscode-open-in-github
 
 # Git configuration
 git_user_email: ''  # REQUIRED: Set your email here or pass via command line with -e flag
