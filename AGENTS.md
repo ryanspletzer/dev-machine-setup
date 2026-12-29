@@ -163,6 +163,17 @@ type(scope): brief description
 Types: `feat`, `fix`, `docs`, `style`, `refactor`, `test`, `chore`.
 Scope is typically the platform name: `macOS`, `windows`, `ubuntu`, `debian`.
 
+### Repository Checks
+
+CI runs these in the `validate` job of `.github/workflows/test.yml`; run them from the repo root before pushing.
+
+- **Workflow audit** (zizmor, config in `.github/zizmor.yml`):
+  `uvx --exclude-newer "3 days" zizmor@1.33.1 .github/`.
+- **Spelling** (typos, config in `.typos.toml`):
+  `uvx --exclude-newer "3 days" typos@1.53.0`.
+- **Secret scan of the git history** (betterleaks):
+  `uvx --exclude-newer "3 days" --from betterleaks-cli@2.0.3 betterleaks git . --redact --no-banner`.
+
 ### Code Style
 
 - **Python** (the check scripts in `tests/`): the house baseline in `ruff.toml`,

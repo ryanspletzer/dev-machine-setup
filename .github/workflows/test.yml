@@ -74,6 +74,8 @@ jobs:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           persist-credentials: false
+          # betterleaks reads every commit, not just the head.
+          fetch-depth: 0
 
       - name: Install validation tools
         run: |
@@ -86,7 +88,7 @@ jobs:
           version: ${{ env.UV_VERSION }}
           enable-cache: true
           cache-dependency-glob: ""
-          cache-suffix: tools-ansible-ruff-${{ env.UV_EXCLUDE_NEWER }}-uv${{ env.UV_VERSION }}
+          cache-suffix: tools-ansible-ruff-zizmor-typos-betterleaks-${{ env.UV_EXCLUDE_NEWER }}-uv${{ env.UV_VERSION }}
           prune-cache: false
 
       - name: Use cache-only uv on cache hits
@@ -142,8 +144,17 @@ jobs:
         # inside run steps).
         run: docker run --rm -v "$PWD:/repo" --workdir /repo rhysd/actionlint:1.7.7@sha256:887a259a5a534f3c4f36cb02dca341673c6089431057242cdc931e9f133147e9 -color
 
+      # actionlint checks the workflows are valid; zizmor checks they are safe.
+      # These three carry their own cool-down: their pins can be newer than
+      # the UV_EXCLUDE_NEWER date.
       - name: zizmor
-        run: uvx zizmor .github/workflows/
+        run: uvx --exclude-newer "3 days" zizmor@1.33.1 .github/
+
+      - name: typos
+        run: uvx --exclude-newer "3 days" typos@1.53.0
+
+      - name: betterleaks
+        run: uvx --exclude-newer "3 days" --from betterleaks-cli@2.0.3 betterleaks git . --redact --no-banner
 
       - name: PSScriptAnalyzer
         shell: pwsh
