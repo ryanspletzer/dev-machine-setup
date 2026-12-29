@@ -73,6 +73,7 @@ homebrew_formulae:
   - ruby-install
   - ruff
   - rustup
+  - ty
   - uv
   - wget2
   - ykman
@@ -132,6 +133,8 @@ vscode_extensions:
   - alefragnani.project-manager
   # Swagger Viewer
   - arjun.swagger-viewer
+  # ty
+  - astral-sh.ty
   # CloudFormation Linter
   - aws-scripting-guy.cform
   # Ruff
@@ -204,8 +207,6 @@ vscode_extensions:
   - ms-python.isort
   # Python
   - ms-python.python
-  # Pylance
-  - ms-python.vscode-pylance
   # Jupyter
   - ms-toolsai.jupyter
   # Jupyter Keymap

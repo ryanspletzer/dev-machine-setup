@@ -224,6 +224,7 @@ uv_tools:
   - poetry
   - ruff
   - taskcat
+  - ty
 
 # npm global packages
 npm_global_packages:
@@ -265,6 +266,8 @@ vscode_extensions:
   - anthropic.claude-code
   # Swagger Viewer
   - arjun.swagger-viewer
+  # ty
+  - astral-sh.ty
   # CloudFormation Linter
   - aws-scripting-guy.cform
   # Ruff
@@ -339,8 +342,6 @@ vscode_extensions:
   - ms-python.isort
   # Python
   - ms-python.python
-  # Pylance
-  - ms-python.vscode-pylance
   # Jupyter
   - ms-toolsai.jupyter
   # Jupyter Keymap

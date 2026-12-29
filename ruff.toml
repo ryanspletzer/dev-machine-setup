@@ -18,7 +18,7 @@ select = [
     "ANN", # flake8-annotations: every function signature is fully type-hinted
 ]
 ignore = [
-    # An explicit Any is still a hint; mypy decides where Any is too loose.
+    # An explicit Any is still a hint; ty decides where Any is too loose.
     "ANN401", # typing.Any in a signature
 ]
 
