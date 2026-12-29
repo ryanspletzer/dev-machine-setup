@@ -44,7 +44,7 @@ git_user_name: "CI Test User"
 # idempotent (the task skips once the file exists)
 custom_commands_user:
   - command: touch "$HOME/.dms-ci-user-command-ran"
-    creates: "{{ ansible_env.HOME }}/.dms-ci-user-command-ran"
+    creates: "{{ ansible_facts['env']['HOME'] }}/.dms-ci-user-command-ran"
 
 custom_commands_elevated:
   - command: touch /etc/dms-ci-elevated-command-ran

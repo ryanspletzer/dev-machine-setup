@@ -239,8 +239,8 @@
       failed_when: false
       when: pnpm_check.rc == 0
       environment:
-        PNPM_HOME: "{{ ansible_env.HOME }}/Library/pnpm"
-        PATH: "{{ ansible_env.HOME }}/Library/pnpm/bin:{{ ansible_env.PATH }}"
+        PNPM_HOME: "{{ ansible_facts['env']['HOME'] }}/Library/pnpm"
+        PATH: "{{ ansible_facts['env']['HOME'] }}/Library/pnpm/bin:{{ ansible_facts['env']['PATH'] }}"
       tags:
         - pnpm
         - packages
@@ -287,7 +287,7 @@
       failed_when: false
       when: bun_check.rc == 0
       environment:
-        PATH: "{{ ansible_env.HOME }}/.bun/bin:{{ ansible_env.PATH }}"
+        PATH: "{{ ansible_facts['env']['HOME'] }}/.bun/bin:{{ ansible_facts['env']['PATH'] }}"
       tags:
         - bun
         - packages
@@ -304,7 +304,7 @@
       register: bun_install_result
       changed_when: "bun_install_result.rc == 0"
       environment:
-        PATH: "{{ ansible_env.HOME }}/.bun/bin:{{ ansible_env.PATH }}"
+        PATH: "{{ ansible_facts['env']['HOME'] }}/.bun/bin:{{ ansible_facts['env']['PATH'] }}"
       loop_control:
         label: "Installing bun package: {{ item }}"
       tags:

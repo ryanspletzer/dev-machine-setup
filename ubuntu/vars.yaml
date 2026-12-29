@@ -6,7 +6,7 @@
 is_wsl: false  # Set to true if running in WSL
 
 # AppImage install directory
-appimage_install_dir: "{{ ansible_env.HOME }}/.local/bin"
+appimage_install_dir: "{{ ansible_facts['env']['HOME'] }}/.local/bin"
 
 # AppImage packages
 appimage_packages:
@@ -51,27 +51,27 @@ external_apt_repositories:
   - name: azure-cli
     signed_by: https://packages.microsoft.com/keys/microsoft.asc
     uris: https://packages.microsoft.com/repos/azure-cli
-    suites: "{{ ansible_distribution_release }}"
+    suites: "{{ ansible_facts['distribution_release'] }}"
     components: main
     architectures: "{{ deb_architecture }}"
   - name: docker
     signed_by: https://download.docker.com/linux/ubuntu/gpg
     uris: https://download.docker.com/linux/ubuntu
-    suites: "{{ ansible_distribution_release }}"
+    suites: "{{ ansible_facts['distribution_release'] }}"
     components: stable
     architectures: "{{ deb_architecture }}"
   # .NET SDK 9.0 repository (replaces the dotnet/backports PPA)
   - name: dotnet-backports
     signed_by: "https://keyserver.ubuntu.com/pks/lookup?op=get&options=mr&exact=on&search=0x45A3F127159BE9E5017811C62125B164E8E5D3FA"
     uris: https://ppa.launchpadcontent.net/dotnet/backports/ubuntu
-    suites: "{{ ansible_distribution_release }}"
+    suites: "{{ ansible_facts['distribution_release'] }}"
     components: main
     architectures: "{{ deb_architecture }}"
   # FEX emulator for ARM64
   - name: fex-emu
     signed_by: "https://keyserver.ubuntu.com/pks/lookup?op=get&options=mr&exact=on&search=0xEDB98BFE8A2310DC9C4A376E76DBFEBEA206F5AC"
     uris: https://ppa.launchpadcontent.net/fex-emu/fex/ubuntu
-    suites: "{{ ansible_distribution_release }}"
+    suites: "{{ ansible_facts['distribution_release'] }}"
     components: main
     architectures: "{{ deb_architecture }}"
     supported_architectures:
@@ -80,14 +80,14 @@ external_apt_repositories:
   - name: fish-shell
     signed_by: https://keyserver.ubuntu.com/pks/lookup?op=get&search=0x88421E703EDC7AF54967DED473C9FCC9E2BB48DA
     uris: https://ppa.launchpadcontent.net/fish-shell/release-4/ubuntu
-    suites: "{{ ansible_distribution_release }}"
+    suites: "{{ ansible_facts['distribution_release'] }}"
     components: main
     architectures: "{{ deb_architecture }}"
   # Git latest stable releases
   - name: git-core
     signed_by: https://keyserver.ubuntu.com/pks/lookup?op=get&search=0xF911AB184317630C59970973E363C90F8F1B6217
     uris: https://ppa.launchpadcontent.net/git-core/ppa/ubuntu
-    suites: "{{ ansible_distribution_release }}"
+    suites: "{{ ansible_facts['distribution_release'] }}"
     components: main
     architectures: "{{ deb_architecture }}"
   - name: github-cli
@@ -107,14 +107,14 @@ external_apt_repositories:
   - name: hashicorp
     signed_by: https://apt.releases.hashicorp.com/gpg
     uris: https://apt.releases.hashicorp.com
-    suites: "{{ ansible_distribution_release }}"
+    suites: "{{ ansible_facts['distribution_release'] }}"
     components: main
     architectures: "{{ deb_architecture }}"
   # Microsoft signs this repository with its 2025 key from Ubuntu 26.04 on
   - name: microsoft
-    signed_by: "https://packages.microsoft.com/keys/{{ 'microsoft-2025' if ansible_distribution_version is version('26.04', '>=') else 'microsoft' }}.asc"
-    uris: "https://packages.microsoft.com/repos/microsoft-ubuntu-{{ ansible_distribution_release }}-prod"
-    suites: "{{ ansible_distribution_release }}"
+    signed_by: "https://packages.microsoft.com/keys/{{ 'microsoft-2025' if ansible_facts['distribution_version'] is version('26.04', '>=') else 'microsoft' }}.asc"
+    uris: "https://packages.microsoft.com/repos/microsoft-ubuntu-{{ ansible_facts['distribution_release'] }}-prod"
+    suites: "{{ ansible_facts['distribution_release'] }}"
     components: main
     architectures: "{{ deb_architecture }}"
   # ngrok agent repository (provides the ngrok package below; ngrok uses
@@ -135,7 +135,7 @@ external_apt_repositories:
   - name: virtualbox
     signed_by: https://www.virtualbox.org/download/oracle_vbox_2016.asc
     uris: https://download.virtualbox.org/virtualbox/debian
-    suites: "{{ ansible_distribution_release }}"
+    suites: "{{ ansible_facts['distribution_release'] }}"
     components: contrib
     architectures: "{{ deb_architecture }}"
     supported_architectures:
@@ -226,7 +226,7 @@ apt_packages:
   - name: snapd
   - name: virt-manager
   # Ubuntu 26.04 replaced qemu-user-static with qemu-user-binfmt
-  - name: "{{ 'qemu-user-binfmt' if ansible_distribution_version is version('26.04', '>=') else 'qemu-user-static' }}"
+  - name: "{{ 'qemu-user-binfmt' if ansible_facts['distribution_version'] is version('26.04', '>=') else 'qemu-user-static' }}"
   # HashiCorp tools
   - name: terraform
   - name: vault
@@ -528,7 +528,7 @@ vscode_extensions:
 
 # Git configuration
 git_user_email: ''  # REQUIRED: Set your email here or pass via command line with -e flag
-git_user_name: "{{ ansible_user_id }}"  # Defaults to the current user's username
+git_user_name: "{{ ansible_facts['user_id'] }}"  # Defaults to the current user's username
 
 # Custom commands and scripts (optional)
 # These commands will be executed as the current user (non-elevated)
@@ -571,7 +571,7 @@ custom_commands_elevated:
     description: Install Steam from Valve's standalone .deb (amd64 only)
     creates: /usr/bin/steam
   # Add Docker User
-  - command: usermod -aG docker {{ ansible_user_id }}
+  - command: usermod -aG docker {{ ansible_facts['user_id'] }}
     description: Add current user to Docker group
   # Connect Azure Storage Explorer to password manager service
   # See:
