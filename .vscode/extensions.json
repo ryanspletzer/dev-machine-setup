@@ -1,6 +1,7 @@
 {
   "recommendations": [
     "claudeai.claude-code",
+    "charliermarsh.ruff",
     "davidanson.vscode-markdownlint",
     "esbenp.prettier-vscode",
     "ms-vscode.powershell",
