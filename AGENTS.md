@@ -167,7 +167,8 @@ Scope is typically the platform name: `macOS`, `windows`, `ubuntu`, `debian`.
 
 - **Python** (the check scripts in `tests/`): the house baseline in `ruff.toml`,
   with a type hint on every function signature.
-  Lint: `uvx --exclude-newer "3 days" ruff@0.17.6 check .`; format check: `uvx --exclude-newer "3 days" ruff@0.17.6 format --check .`
+  Lint: `uvx --exclude-newer "3 days" ruff@0.17.6 check .`.
+  Format check: `uvx --exclude-newer "3 days" ruff@0.17.6 format --check .`.
 - **Shell scripts**: `#!/bin/sh`, `set -e`, snake_case functions
 - **PowerShell**: `#Requires` directives, PascalCase,
   Get/Test/Set pattern with verbose logging
