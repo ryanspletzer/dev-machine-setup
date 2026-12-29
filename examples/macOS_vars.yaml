@@ -288,8 +288,6 @@ vscode_extensions:
   - medo64.render-crlf
   # Git Graph
   - mhutchie.git-graph
-  # Swagger Doc Viewer
-  - mimarec.swagger-doc-viewer
   # Azure Functions
   - ms-azuretools.vscode-azurefunctions
   # Azure Resource Groups
@@ -386,10 +384,6 @@ vscode_extensions:
   - takumii.markdowntable
   # Even Better TOML
   - tamasfe.even-better-toml
-  # Microsoft Teams Toolkit
-  - teamsdevapp.ms-teams-vscode-extension
-  # Adaptive Cards
-  - teamsdevapp.vscode-adaptive-cards
   # ShellCheck
   - timonwong.shellcheck
   # es6-string-html
