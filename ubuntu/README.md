@@ -240,6 +240,9 @@ ansible-playbook -t apt,git setup.yaml
 ## Troubleshooting
 
 - **Logs**: All installation logs are saved to a timestamped log file in the current directory.
+  Ansible's playbook output goes there too, with results in YAML and a task timing summary.
+  If you have your own Ansible config (`ANSIBLE_CONFIG`, `ansible.cfg` in this directory, or `~/.ansible.cfg`),
+  the script uses it instead, and those settings come from your file.
 - **Verbosity**: Use the `-v` flag (can be repeated for more detail) to see more information during setup.
 - **Failed Tasks**: You can safely rerun the setup script - it will skip already completed tasks.
 - **Dependencies**: If you encounter errors about missing dependencies,
