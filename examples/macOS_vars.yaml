@@ -612,7 +612,7 @@ custom_commands_elevated:
   - echo "Setting system to prevent automatic sleeping on power adapter when display is off..."
   - pmset -c sleep 0
   # Change default shell to PowerShell
-  # TODO: FIGURE OUT AN APPROCH TO CHANGE THE DEFAULT SHELL
+  # TODO: FIGURE OUT AN APPROACH TO CHANGE THE DEFAULT SHELL
   # - chsh -s /usr/local/bin/pwsh
 
 # Custom script path (optional)
