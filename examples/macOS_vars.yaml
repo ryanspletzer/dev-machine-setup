@@ -142,6 +142,7 @@ homebrew_formulae:
   - pinentry-mac
   - pipx
   - pnpm
+  - prek
   - prettier
   - pyenv-virtualenv
   - qemu
