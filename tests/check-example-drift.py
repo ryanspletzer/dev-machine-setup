@@ -21,7 +21,7 @@ PAIRS = [
 TOP_LEVEL_KEY = re.compile(r"^([A-Za-z_][A-Za-z0-9_]*):")
 
 
-def top_level_keys(path):
+def top_level_keys(path: str) -> set[str]:
     keys = set()
     with open(path, encoding="utf-8") as handle:
         for line in handle:
@@ -31,7 +31,7 @@ def top_level_keys(path):
     return keys
 
 
-def main():
+def main() -> int:
     failures = 0
     for real, example in PAIRS:
         real_keys = top_level_keys(real)
