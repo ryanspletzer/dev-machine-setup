@@ -250,8 +250,6 @@ vscode_extensions:
   - astral-sh.ty
   # CloudFormation Linter
   - aws-scripting-guy.cform
-  # es6-string-css
-  - bashmish.es6-string-css
   # Markdown Preview Mermaid Support
   - bierner.markdown-mermaid
   # Ruff
@@ -304,8 +302,6 @@ vscode_extensions:
   - ms-dotnettools.vscode-dotnet-runtime
   # Microsoft Edge Tools for VS Code
   - ms-edgedevtools.vscode-edge-devtools
-  # FAST Tagged Template Literals
-  - ms-fast.fast-tagged-templates
   # Kubernetes
   - ms-kubernetes-tools.vscode-kubernetes-tools
   # Data Workspace
