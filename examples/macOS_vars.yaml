@@ -266,16 +266,12 @@ vscode_extensions:
   - dbaeumer.vscode-eslint
   # Docker
   - docker.docker
-  # Git History
-  - donjayamanne.githistory
   # GitLens — Git supercharged
   - eamodio.gitlens
   # EditorConfig
   - editorconfig.editorconfig
   # Prettier - Code formatter
   - esbenp.prettier-vscode
-  # Solution Explorer
-  - fernandoescolar.vscode-solution-explorer
   # GitHub Actions
   - github.vscode-github-actions
   # GitHub Pull Requests and Issues
@@ -284,8 +280,6 @@ vscode_extensions:
   - golang.go
   # Excel Viewer
   - grapecity.gc-excelviewer
-  # DocComment
-  - k--kato.docomment
   # Marp for VS Code
   - marp-team.marp-vscode
   # Rainbow CSV
@@ -294,8 +288,6 @@ vscode_extensions:
   - medo64.render-crlf
   # Git Graph
   - mhutchie.git-graph
-  # DotENV
-  - mikestead.dotenv
   # Swagger Doc Viewer
   - mimarec.swagger-doc-viewer
   # Azure Functions
@@ -306,8 +298,6 @@ vscode_extensions:
   - ms-azuretools.vscode-bicep
   # Azure Containers
   - ms-azuretools.vscode-containers
-  # Docker
-  - ms-azuretools.vscode-docker
   # .NET Dev Kit
   - ms-dotnettools.csdevkit
   # C#
@@ -386,14 +376,10 @@ vscode_extensions:
   - redhat.ansible
   # Language Support for Java(TM) by Red Hat
   - redhat.java
-  # VSCode Commons
-  - redhat.vscode-commons
   # XML
   - redhat.vscode-xml
   # YAML
   - redhat.vscode-yaml
-  # SCSS Formatter
-  - sibiraj-s.vscode-scss-formatter
   # Code Spell Checker
   - streetsidesoftware.code-spell-checker
   # Markdown Table Formatter
@@ -410,8 +396,6 @@ vscode_extensions:
   - tobermory.es6-string-html
   # vscode-pdf
   - tomoki1207.pdf
-  # CMake
-  - twxs.cmake
   # Inline Values PowerShell
   - tylerleonhardt.vscode-inline-values-powershell
   # Error Lens
