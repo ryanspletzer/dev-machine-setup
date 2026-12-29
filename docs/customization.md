@@ -334,7 +334,7 @@ homebrew_formulae:
 uv_tools:
   - poetry
   - ruff
-  - mypy
+  - ty
   - pytest
 
 vscode_extensions:

@@ -246,6 +246,8 @@ vscode_extensions:
   - anthropic.claude-code
   # Swagger Viewer
   - arjun.swagger-viewer
+  # ty
+  - astral-sh.ty
   # CloudFormation Linter
   - aws-scripting-guy.cform
   # Ruff
