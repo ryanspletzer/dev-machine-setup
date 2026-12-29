@@ -74,3 +74,53 @@ extract_json_escape() {
   source <(extract_json_escape ubuntu)
   [ "$(json_escape '\"')" = '\\\"' ]
 }
+
+extract_configure_ansible() {
+  sed -n '/^configure_ansible()/,/^}/p' "$REPO_ROOT/$1/setup.sh"
+}
+
+# Runs configure_ansible in a temp HOME and working directory, then prints the
+# ANSIBLE_CONFIG that ansible-playbook would inherit.
+run_configure_ansible() {
+  cd "$BATS_TEST_TMPDIR" || return 1
+  HOME="$BATS_TEST_TMPDIR" LOG_FILE="setup_test.txt" \
+    bash -c 'source "$1"; configure_ansible >/dev/null; printenv ANSIBLE_CONFIG || true' \
+    _ "$BATS_TEST_TMPDIR/configure.sh"
+}
+
+@test "configure_ansible is defined identically on every platform" {
+  extract_configure_ansible macOS > "$BATS_TEST_TMPDIR/macOS.sh"
+  [ -s "$BATS_TEST_TMPDIR/macOS.sh" ]
+  for platform in ubuntu debian fedora; do
+    extract_configure_ansible "$platform" > "$BATS_TEST_TMPDIR/$platform.sh"
+    diff "$BATS_TEST_TMPDIR/macOS.sh" "$BATS_TEST_TMPDIR/$platform.sh"
+  done
+}
+
+@test "configure_ansible exports ANSIBLE_CONFIG pointing at the file it writes" {
+  extract_configure_ansible ubuntu > "$BATS_TEST_TMPDIR/configure.sh"
+  unset ANSIBLE_CONFIG
+  run run_configure_ansible
+  [ "$status" -eq 0 ]
+  [ "$output" = "$BATS_TEST_TMPDIR/.ansible/ansible.cfg" ]
+  [ -f "$output" ]
+}
+
+@test "configure_ansible leaves a user's ANSIBLE_CONFIG alone" {
+  extract_configure_ansible ubuntu > "$BATS_TEST_TMPDIR/configure.sh"
+  export ANSIBLE_CONFIG="$BATS_TEST_TMPDIR/mine.cfg"
+  run run_configure_ansible
+  [ "$status" -eq 0 ]
+  [ "$output" = "$BATS_TEST_TMPDIR/mine.cfg" ]
+  [ ! -e "$BATS_TEST_TMPDIR/.ansible/ansible.cfg" ]
+}
+
+@test "configure_ansible defers to a user's ~/.ansible.cfg" {
+  extract_configure_ansible ubuntu > "$BATS_TEST_TMPDIR/configure.sh"
+  unset ANSIBLE_CONFIG
+  touch "$BATS_TEST_TMPDIR/.ansible.cfg"
+  run run_configure_ansible
+  [ "$status" -eq 0 ]
+  [ -z "$output" ]
+  [ ! -e "$BATS_TEST_TMPDIR/.ansible/ansible.cfg" ]
+}

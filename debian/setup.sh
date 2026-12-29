@@ -154,14 +154,24 @@ if [[ "$PREREQS_ONLY" = true ]]; then
   exit 0
 fi
 
-# Create Ansible configuration directory if it doesn't exist
-mkdir -p ~/.ansible/
+# Write the Ansible config for this run and point Ansible at it. Ansible does
+# not search ~/.ansible/ for a config, so ANSIBLE_CONFIG is what gets it read.
+# It replaces other config files rather than merging with them, so a config you
+# already have (ANSIBLE_CONFIG, ./ansible.cfg or ~/.ansible.cfg) is left in charge.
+configure_ansible() {
+  if [[ -n "${ANSIBLE_CONFIG:-}" || -f ansible.cfg || -f ~/.ansible.cfg ]]; then
+    echo "Found your own Ansible config; using it instead of the setup defaults" | tee -a "$LOG_FILE"
+    return
+  fi
 
-# Configure Ansible logging
-cat > ~/.ansible/ansible.cfg << EOF
+  # Create Ansible configuration directory if it doesn't exist
+  mkdir -p ~/.ansible/
+
+  # Configure Ansible logging and output
+  cat > ~/.ansible/ansible.cfg << EOF
 [defaults]
 log_path = $PWD/$LOG_FILE
-stdout_callback = yaml
+callback_result_format = yaml
 display_skipped_hosts = True
 display_ok_hosts = True
 callbacks_enabled = profile_tasks
@@ -171,8 +181,11 @@ deprecation_warnings = False
 [callback_profile_tasks]
 task_output_limit = 100
 EOF
+  export ANSIBLE_CONFIG="$HOME/.ansible/ansible.cfg"
 
-echo "Configured Ansible logging to: $LOG_FILE" | tee -a "$LOG_FILE"
+  echo "Configured Ansible logging to: $LOG_FILE" | tee -a "$LOG_FILE"
+}
+configure_ansible
 
 # Build extra vars as JSON so values with spaces or quotes survive parsing
 json_escape() {
