@@ -363,8 +363,6 @@ vscode_extensions:
   - ms-python.isort
   # Python
   - ms-python.python
-  # Pylance
-  - ms-python.vscode-pylance
   # Jupyter
   - ms-toolsai.jupyter
   # Jupyter Keymap

@@ -202,6 +202,7 @@ uv_tools:
   - poetry
   - ruff
   - taskcat
+  - ty
 
 # npm global packages
 # pnpm and bun are installed here via npm so they are available for the
@@ -247,6 +248,8 @@ vscode_extensions:
   - alefragnani.project-manager
   # Swagger Viewer
   - arjun.swagger-viewer
+  # ty
+  - astral-sh.ty
   # CloudFormation Linter
   - aws-scripting-guy.cform
   # Ruff
@@ -319,8 +322,6 @@ vscode_extensions:
   - ms-python.isort
   # Python
   - ms-python.python
-  # Pylance
-  - ms-python.vscode-pylance
   # Jupyter
   - ms-toolsai.jupyter
   # Jupyter Keymap

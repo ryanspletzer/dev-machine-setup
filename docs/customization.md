@@ -339,7 +339,7 @@ uv_tools:
 
 vscode_extensions:
   - ms-python.python
-  - ms-python.pylance
+  - astral-sh.ty
   - ms-python.black-formatter
 ```
 
