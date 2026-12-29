@@ -10,6 +10,13 @@ files (`vars.yaml`) to define what gets installed and configured.
 While the specific variable names may differ between platforms,
 the structure and concepts remain consistent.
 
+On macOS, Ubuntu, Debian, and Fedora,
+read Ansible facts in `vars.yaml` through `ansible_facts`,
+for example `{{ ansible_facts['env']['HOME'] }}` or `{{ ansible_facts['user_id'] }}`.
+The older top-level names, such as `ansible_env` and `ansible_user_id`,
+are deprecated and stop working in ansible-core 2.24,
+so update them in any `vars.yaml` you customized earlier.
+
 ## Common Configuration Structure
 
 ```yaml
@@ -109,7 +116,7 @@ which keeps reruns idempotent:
 ```yaml
 custom_commands_user:
   - command: touch "$HOME/.example-ran-once"
-    creates: "{{ ansible_env.HOME }}/.example-ran-once"
+    creates: "{{ ansible_facts['env']['HOME'] }}/.example-ran-once"
 ```
 
 ## Windows Configuration Reference
@@ -177,7 +184,7 @@ custom_commands:
 is_wsl: false                    # Set to true when running in WSL environment
 
 # AppImage install directory
-appimage_install_dir: "{{ ansible_env.HOME }}/.local/bin"
+appimage_install_dir: "{{ ansible_facts['env']['HOME'] }}/.local/bin"
 ```
 
 ### APT Prerequisite Packages
@@ -200,7 +207,7 @@ external_apt_repositories:
   - name: docker
     signed_by: https://download.docker.com/linux/ubuntu/gpg
     uris: https://download.docker.com/linux/ubuntu
-    suites: "{{ ansible_distribution_release }}"
+    suites: "{{ ansible_facts['distribution_release'] }}"
     components: stable
     architectures: "{{ deb_architecture }}"
 ```
@@ -268,7 +275,7 @@ custom_commands_user:
     description: Install Git LFS
   - command: touch "$HOME/.example-ran-once"
     description: Run once, then skip on reruns
-    creates: "{{ ansible_env.HOME }}/.example-ran-once"
+    creates: "{{ ansible_facts['env']['HOME'] }}/.example-ran-once"
 
 # Commands executed with sudo privileges
 custom_commands_elevated:
@@ -285,7 +292,7 @@ custom_commands_elevated:
 is_wsl: false                    # Set to true when running in WSL environment
 
 # AppImage install directory
-appimage_install_dir: "{{ ansible_env.HOME }}/.local/bin"
+appimage_install_dir: "{{ ansible_facts['env']['HOME'] }}/.local/bin"
 ```
 
 ### DNF Prerequisite Packages
@@ -372,7 +379,7 @@ custom_commands_elevated:
 is_wsl: false                    # Set to true when running in WSL environment
 
 # AppImage install directory
-appimage_install_dir: "{{ ansible_env.HOME }}/.local/bin"
+appimage_install_dir: "{{ ansible_facts['env']['HOME'] }}/.local/bin"
 ```
 
 ### APT Prerequisite Packages
@@ -401,7 +408,7 @@ external_apt_repositories:
   - name: docker
     signed_by: https://download.docker.com/linux/debian/gpg
     uris: https://download.docker.com/linux/debian
-    suites: "{{ ansible_distribution_release }}"
+    suites: "{{ ansible_facts['distribution_release'] }}"
     components: stable
     architectures: "{{ deb_architecture }}"
 ```

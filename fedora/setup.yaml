@@ -47,10 +47,10 @@
         - system
         - wsl
 
-    # Get RPM architecture directly from ansible_architecture
+    # Get RPM architecture directly from ansible_facts['architecture']
     - name: Set RPM architecture fact
       ansible.builtin.set_fact:
-        rpm_architecture: "{{ ansible_architecture }}"
+        rpm_architecture: "{{ ansible_facts['architecture'] }}"
       tags:
         - system
         - architecture
@@ -59,7 +59,7 @@
     - name: Display detected architecture
       ansible.builtin.debug:
         msg:
-          - "Detected system architecture: {{ ansible_architecture }}"
+          - "Detected system architecture: {{ ansible_facts['architecture'] }}"
           - "Using RPM architecture: {{ rpm_architecture }}"
       tags:
         - system
@@ -375,7 +375,7 @@
       ansible.builtin.command:
         cmd: pwsh --version
       environment:
-        PATH: "{{ ansible_env.HOME }}/.dotnet/tools:{{ ansible_env.PATH }}"
+        PATH: "{{ ansible_facts['env']['HOME'] }}/.dotnet/tools:{{ ansible_facts['env']['PATH'] }}"
       register: pwsh_check
       changed_when: false
       failed_when: false
@@ -388,7 +388,7 @@
       ansible.builtin.command:
         cmd: pwsh -Command "Install-PSResource -Name {{ item }} -TrustRepository"
       environment:
-        PATH: "{{ ansible_env.HOME }}/.dotnet/tools:{{ ansible_env.PATH }}"
+        PATH: "{{ ansible_facts['env']['HOME'] }}/.dotnet/tools:{{ ansible_facts['env']['PATH'] }}"
       loop: "{{ powershell_modules | default([], true) }}"
       register: pwsh_install_result
       changed_when: "'is already installed' not in pwsh_install_result.stdout"
@@ -465,7 +465,7 @@
 
     - name: Ensure desktop entry directory exists
       ansible.builtin.file:
-        path: "{{ ansible_env.HOME }}/.local/share/applications"
+        path: "{{ ansible_facts['env']['HOME'] }}/.local/share/applications"
         state: directory
         mode: '0755'
       when: (appimage_packages | default([], true)) | length > 0
@@ -504,7 +504,7 @@
 
     - name: Create AppImage desktop entry
       ansible.builtin.copy:
-        dest: "{{ ansible_env.HOME }}/.local/share/applications/{{ item.name }}.desktop"
+        dest: "{{ ansible_facts['env']['HOME'] }}/.local/share/applications/{{ item.name }}.desktop"
         content: |
           [Desktop Entry]
           Name={{ item.name | capitalize }}
@@ -541,7 +541,7 @@
     - name: Check if Cursor CLI is available # noqa: command-instead-of-shell (command -v is a shell builtin)
       ansible.builtin.shell: command -v cursor
       environment:
-        PATH: "{{ appimage_install_dir }}:{{ ansible_env.PATH }}"
+        PATH: "{{ appimage_install_dir }}:{{ ansible_facts['env']['PATH'] }}"
       register: cursor_cli_check
       changed_when: false
       failed_when: false
@@ -554,7 +554,7 @@
       ansible.builtin.command:
         cmd: cursor --install-extension {{ item }}
       environment:
-        PATH: "{{ appimage_install_dir }}:{{ ansible_env.PATH }}"
+        PATH: "{{ appimage_install_dir }}:{{ ansible_facts['env']['PATH'] }}"
       failed_when: false
       loop: "{{ vscode_extensions | default([], true) }}"
       register: cursor_ext_result

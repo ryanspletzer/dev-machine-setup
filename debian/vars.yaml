@@ -6,7 +6,7 @@
 is_wsl: false  # Set to true if running in WSL
 
 # AppImage install directory
-appimage_install_dir: "{{ ansible_env.HOME }}/.local/bin"
+appimage_install_dir: "{{ ansible_facts['env']['HOME'] }}/.local/bin"
 
 # AppImage packages
 appimage_packages:
@@ -59,7 +59,7 @@ external_apt_repositories:
   - name: docker
     signed_by: https://download.docker.com/linux/debian/gpg
     uris: https://download.docker.com/linux/debian
-    suites: "{{ ansible_distribution_release }}"
+    suites: "{{ ansible_facts['distribution_release'] }}"
     components: stable
     architectures: "{{ deb_architecture }}"
   - name: github-cli
@@ -79,7 +79,7 @@ external_apt_repositories:
   - name: hashicorp
     signed_by: https://apt.releases.hashicorp.com/gpg
     uris: https://apt.releases.hashicorp.com
-    suites: "{{ ansible_distribution_release }}"
+    suites: "{{ ansible_facts['distribution_release'] }}"
     components: main
     architectures: "{{ deb_architecture }}"
   # NodeSource repository for Node.js LTS
@@ -421,7 +421,7 @@ vscode_extensions:
 
 # Git configuration
 git_user_email: ''  # REQUIRED: Set your email here or pass via command line with -e flag
-git_user_name: "{{ ansible_user_id }}"  # Defaults to the current user's username
+git_user_name: "{{ ansible_facts['user_id'] }}"  # Defaults to the current user's username
 
 # Custom commands and scripts (optional)
 # These commands will be executed as the current user (non-elevated)
@@ -448,7 +448,7 @@ custom_commands_user:
 custom_commands_elevated:
   # Add commands to execute with elevated privileges
   # Add Docker User
-  - command: usermod -aG docker {{ ansible_user_id }}
+  - command: usermod -aG docker {{ ansible_facts['user_id'] }}
     description: Add current user to Docker group
 
 # Custom script path (optional)
