@@ -134,3 +134,104 @@ run_configure_ansible() {
   [ "$output" = "$BATS_TEST_TMPDIR/.ansible/ansible.cfg" ]
   [ -f "$output" ]
 }
+
+extract_run_playbook() {
+  sed -n '/^run_playbook()/,/^}/p' "$REPO_ROOT/$1/setup.sh"
+}
+
+@test "run_playbook is defined identically on every Linux platform" {
+  extract_run_playbook ubuntu > "$BATS_TEST_TMPDIR/ubuntu.sh"
+  [ -s "$BATS_TEST_TMPDIR/ubuntu.sh" ]
+  for platform in debian fedora; do
+    extract_run_playbook "$platform" > "$BATS_TEST_TMPDIR/$platform.sh"
+    diff "$BATS_TEST_TMPDIR/ubuntu.sh" "$BATS_TEST_TMPDIR/$platform.sh"
+  done
+}
+
+@test "run_playbook passes the password on stdin only, and keeps the exit status" {
+  source <(extract_run_playbook ubuntu)
+  ansible-playbook() {
+    echo "args: $*"
+    echo "stdin: $(cat)"
+    echo "in environment: $(env | grep -v '^GOOD=' | grep -cF "$GOOD")"
+    return 4
+  }
+  CI_MODE=false
+  export GOOD='p"a\s $x'
+  SUDO_PASSWORD=$GOOD
+  run run_playbook --extra-vars '{"a": "b c"}' setup.yaml
+  [ "$status" -eq 4 ]
+  [ "${lines[0]}" = 'args: --become-password-file - --extra-vars {"a": "b c"} setup.yaml' ]
+  [ "${lines[1]}" = 'stdin: p"a\s $x' ]
+  [ "${lines[2]}" = 'in environment: 0' ]
+}
+
+# Runs the part of macOS/setup.sh that takes, checks, and stores the password,
+# then the commands in $2, with $1 typed at the prompt. sudo accepts only the
+# password in $GOOD, and a directory stands in for the keychain.
+run_macos_password_steps() {
+  local stubs="$BATS_TEST_TMPDIR/stubs"
+  mkdir -p "$stubs" "$BATS_TEST_TMPDIR/keychain" "$BATS_TEST_TMPDIR/tmp"
+  cat > "$stubs/sudo" <<'STUB'
+#!/usr/bin/env bash
+case "$*" in
+  "-S -v") read -r typed; [ "$typed" = "$GOOD" ] ;;
+esac
+STUB
+  cat > "$stubs/security" <<'STUB'
+#!/usr/bin/env bash
+item="$KEYCHAIN_DIR/item"
+case "$1" in
+  -i) # Take the quoted password and undo the backslash escapes, as security does
+    read -r line; line=${line#*-w \"}
+    printf '%s\n' "${line%\"}" | sed 's/\\\(.\)/\1/g' > "$item"; echo stored >> "$KEYCHAIN_DIR/log" ;;
+  find-generic-password) [ -f "$item" ] || exit 44; [ "${!#}" != -w ] || cat "$item" ;;
+  delete-generic-password) [ -f "$item" ] || exit 44; rm "$item" ;;
+esac
+STUB
+  # Keeps the sudo refresh loop from holding the test open
+  printf '#!/bin/sh\nexec /bin/sleep 0.1\n' > "$stubs/sleep"
+  chmod +x "$stubs"/*
+  {
+    echo 'set -euo pipefail'
+    sed -n '/^KEYCHAIN_SERVICE=/,/^# Install Homebrew if/p' "$REPO_ROOT/macOS/setup.sh"
+    echo "$2"
+  } > "$BATS_TEST_TMPDIR/steps.sh"
+  printf '%s\n' "$1" | env -u SUDO_ASKPASS PATH="$stubs:$PATH" TMPDIR="$BATS_TEST_TMPDIR/tmp" \
+    KEYCHAIN_DIR="$BATS_TEST_TMPDIR/keychain" CI_MODE=false LOG_FILE="$BATS_TEST_TMPDIR/log.txt" \
+    bash "$BATS_TEST_TMPDIR/steps.sh"
+}
+
+assert_no_macos_password_left() {
+  [ ! -e "$BATS_TEST_TMPDIR/keychain/item" ]
+  [ -z "$(ls -A "$BATS_TEST_TMPDIR/tmp")" ]
+}
+
+@test "macOS never stores a password that sudo rejects" {
+  export GOOD='right'
+  run run_macos_password_steps 'wrong' 'echo "went on"'
+  [ "$status" -eq 1 ]
+  [[ "$output" == *"sudo did not accept the password"* ]]
+  [[ "$output" != *"went on"* ]]
+  [ ! -e "$BATS_TEST_TMPDIR/keychain/log" ]
+  assert_no_macos_password_left
+}
+
+@test "macOS askpass helper returns the password, is not exported, and is removed on exit" {
+  export GOOD='p"a\s $x'
+  run run_macos_password_steps "$GOOD" \
+    'echo "helper: $("$ASKPASS_SCRIPT")"; echo "exported: $(env | grep -c ASKPASS || true)"; exit 7'
+  [ "$status" -eq 7 ]
+  [[ "$output" == *'helper: p"a\s $x'* ]]
+  [[ "$output" == *"exported: 0"* ]]
+  assert_no_macos_password_left
+}
+
+@test "macOS removes the password and stops when the script is terminated" {
+  export GOOD='right'
+  run run_macos_password_steps 'right' 'kill -TERM $$; echo "went on"'
+  [ "$status" -eq 143 ]
+  [ -e "$BATS_TEST_TMPDIR/keychain/log" ]
+  [[ "$output" != *"went on"* ]]
+  assert_no_macos_password_left
+}

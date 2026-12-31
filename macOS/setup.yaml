@@ -111,8 +111,8 @@
       ansible.builtin.command:
         cmd: "brew install --cask {{ item.0 }}"
       environment:
-        SUDO_ASKPASS: "{{ lookup('env', 'SUDO_ASKPASS') }}"
-        HOMEBREW_SUDO_ASKPASS: "{{ lookup('env', 'SUDO_ASKPASS') }}"
+        SUDO_ASKPASS: "{{ sudo_askpass | default(lookup('env', 'SUDO_ASKPASS')) }}"
+        HOMEBREW_SUDO_ASKPASS: "{{ sudo_askpass | default(lookup('env', 'SUDO_ASKPASS')) }}"
       loop: "{{ homebrew_casks | default([], true) | zip(brew_cask_check.results) | list }}"
       when: item.1.rc != 0
       register: brew_cask_install_result
@@ -120,6 +120,36 @@
       failed_when: false
       loop_control:
         label: "Installing cask: {{ item.0 }}"
+      tags:
+        - homebrew
+        - casks
+
+    # Only casks need the sudo password outside Ansible's own become. Remove it
+    # before the formula, npm, uv and other install code below runs. setup.sh
+    # sets these variables, and not in CI mode.
+    - name: Remove the sudo password from the keychain
+      ansible.builtin.command:
+        argv:
+          - security
+          - delete-generic-password
+          - -s
+          - "{{ sudo_keychain_service }}"
+          - -a
+          - "{{ sudo_keychain_account }}"
+      register: sudo_keychain_delete_result
+      changed_when: sudo_keychain_delete_result.rc == 0
+      # 44: the item is not there
+      failed_when: sudo_keychain_delete_result.rc not in [0, 44]
+      when: sudo_askpass is defined
+      tags:
+        - homebrew
+        - casks
+
+    - name: Remove the askpass helper
+      ansible.builtin.file:
+        path: "{{ sudo_askpass }}"
+        state: absent
+      when: sudo_askpass is defined
       tags:
         - homebrew
         - casks
