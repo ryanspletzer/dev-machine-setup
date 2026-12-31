@@ -89,7 +89,7 @@ external_apt_repositories:
     components: main
     architectures: "{{ deb_architecture }}"
   - name: microsoft
-    signed_by: https://packages.microsoft.com/keys/microsoft.asc
+    signed_by: https://packages.microsoft.com/keys/microsoft-2025.asc
     uris: "https://packages.microsoft.com/repos/microsoft-debian-{{ ansible_facts['distribution_release'] }}-prod"
     suites: "{{ ansible_facts['distribution_release'] }}"
     components: main
