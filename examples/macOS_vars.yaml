@@ -558,9 +558,6 @@ custom_commands_user:
   # CLI that still needs its first sign-in reports FAILED: rerun it afterwards.
   - echo "Syncing agent plugins across the agent CLIs..."
   - "if [ -f ~/.agents/skills/sync-agent-plugins/scripts/sync_agent_plugins.py ]; then uv run --script ~/.agents/skills/sync-agent-plugins/scripts/sync_agent_plugins.py --apply; fi"
-  # Clone Humanizer Claude Code Skill
-  - echo "Clonging humanizer Claude Code skill..."
-  - "git clone https://github.com/blader/humanizer.git ~/.claude/skills/humanizer"
   # iTerm2 global preferences (non-default)
   - echo "Configuring iTerm2 preferences..."
   # Disable press-and-hold accent menu (enables key repeat)
