@@ -40,8 +40,8 @@ Some applications may require Rosetta 2, which can be installed automatically by
     git clone https://github.com/ryanspletzer/dev-machine-setup.git
     cd dev-machine-setup/macOS
 
-    # Or copy the contents of the macOS directory to somewhere like Downloads if you don't have git installed yet
-    # cd ~/Downloads
+    # Or copy the contents of the macOS directory to a new folder like ~/dev-machine-setup if you don't have git installed yet
+    # cd ~/dev-machine-setup
 
     # Allow the setup.sh script to run
     chmod 700 ./setup.sh
@@ -254,8 +254,9 @@ The playbook uses tags to allow selective execution of tasks:
 
 - **Logs**: All installation logs are saved to a timestamped log file in the current directory.
   Ansible's playbook output goes there too, with results in YAML and a task timing summary.
-  If you have your own Ansible config (`ANSIBLE_CONFIG`, `ansible.cfg` in this directory, or `~/.ansible.cfg`),
+  If you have your own Ansible config (`ANSIBLE_CONFIG` or `~/.ansible.cfg`),
   the script uses it instead, and those settings come from your file.
+  An `ansible.cfg` in this directory is ignored unless you point `ANSIBLE_CONFIG` at it.
 - **Verbosity**: Use the `-v` flag (can be repeated for more detail) to see more information during setup.
 - **Failed Tasks**: You can safely rerun the setup script - it will skip already completed tasks.
 
