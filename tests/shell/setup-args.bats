@@ -115,12 +115,22 @@ run_configure_ansible() {
   [ ! -e "$BATS_TEST_TMPDIR/.ansible/ansible.cfg" ]
 }
 
-@test "configure_ansible defers to a user's ~/.ansible.cfg" {
+@test "configure_ansible defers to a user's ~/.ansible.cfg, even beside ./ansible.cfg" {
   extract_configure_ansible ubuntu > "$BATS_TEST_TMPDIR/configure.sh"
   unset ANSIBLE_CONFIG
-  touch "$BATS_TEST_TMPDIR/.ansible.cfg"
+  touch "$BATS_TEST_TMPDIR/.ansible.cfg" "$BATS_TEST_TMPDIR/ansible.cfg"
   run run_configure_ansible
   [ "$status" -eq 0 ]
-  [ -z "$output" ]
+  [ "$output" = "$BATS_TEST_TMPDIR/.ansible.cfg" ]
   [ ! -e "$BATS_TEST_TMPDIR/.ansible/ansible.cfg" ]
+}
+
+@test "configure_ansible ignores an ansible.cfg in the working directory" {
+  extract_configure_ansible ubuntu > "$BATS_TEST_TMPDIR/configure.sh"
+  unset ANSIBLE_CONFIG
+  touch "$BATS_TEST_TMPDIR/ansible.cfg"
+  run run_configure_ansible
+  [ "$status" -eq 0 ]
+  [ "$output" = "$BATS_TEST_TMPDIR/.ansible/ansible.cfg" ]
+  [ -f "$output" ]
 }

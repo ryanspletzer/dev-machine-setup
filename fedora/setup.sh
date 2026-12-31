@@ -157,9 +157,13 @@ fi
 # Write the Ansible config for this run and point Ansible at it. Ansible does
 # not search ~/.ansible/ for a config, so ANSIBLE_CONFIG is what gets it read.
 # It replaces other config files rather than merging with them, so a config you
-# already have (ANSIBLE_CONFIG, ./ansible.cfg or ~/.ansible.cfg) is left in charge.
+# already have (ANSIBLE_CONFIG or ~/.ansible.cfg) is left in charge. Ansible
+# would prefer ./ansible.cfg to ~/.ansible.cfg, so ANSIBLE_CONFIG is set either
+# way: a config can run code with the sudo password, and other programs may save
+# files to the working directory (~/Downloads, for one).
 configure_ansible() {
-  if [[ -n "${ANSIBLE_CONFIG:-}" || -f ansible.cfg || -f ~/.ansible.cfg ]]; then
+  if [[ -n "${ANSIBLE_CONFIG:-}" || -f ~/.ansible.cfg ]]; then
+    export ANSIBLE_CONFIG="${ANSIBLE_CONFIG:-$HOME/.ansible.cfg}"
     echo "Found your own Ansible config; using it instead of the setup defaults" | tee -a "$LOG_FILE"
     return
   fi

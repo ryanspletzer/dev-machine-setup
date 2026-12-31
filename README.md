@@ -60,18 +60,18 @@ The setup is platform-specific but provides a similar set of tools across macOS,
 ### macOS
 
 1. Clone this repository
-   (or grab a zip download of the repo and copy the contents of the `macOS` directory to somewhere like `~/Downloads` if
-   you don't have git installed yet)
+   (or grab a zip download of the repo and copy the contents of the `macOS` directory to a new folder like
+   `~/dev-machine-setup` if you don't have git installed yet)
 2. Open macOS Terminal app
 3. Navigate to the directory with the `macOS` script contents
 4. Run the setup script:
 
 ```bash
-# Copy the contents of the macOS directory to somewhere like Downloads if you don't have git installed yet to clone the
-# repo
+# Copy the contents of the macOS directory to a new folder like ~/dev-machine-setup if you don't have git installed yet
+# to clone the repo
 
 # Change to that directory
-cd ~/Downloads
+cd ~/dev-machine-setup
 
 # Allow the setup.sh script to run
 chmod 700 ./setup.sh
@@ -113,18 +113,18 @@ Set-ExecutionPolicy -ExecutionPolicy Unrestricted -Force
 ### Ubuntu
 
 1. Clone this repository
-   (or grab a zip download of the repo and copy the contents of the `ubuntu` directory to somewhere like `~/Downloads` if
-   you don't have git installed yet)
+   (or grab a zip download of the repo and copy the contents of the `ubuntu` directory to a new folder like
+   `~/dev-machine-setup` if you don't have git installed yet)
 2. Open Terminal
 3. Navigate to the directory with the `ubuntu` script contents
 4. Run the setup script:
 
 ```bash
-# Copy the contents of the ubuntu directory to somewhere like Downloads if you don't have git installed yet to clone
-# the repo
+# Copy the contents of the ubuntu directory to a new folder like ~/dev-machine-setup if you don't have git installed yet
+# to clone the repo
 
 # Change to that directory
-cd ~/Downloads
+cd ~/dev-machine-setup
 
 # Allow the setup.sh script to run
 chmod 700 ./setup.sh
@@ -138,18 +138,18 @@ chmod 700 ./setup.sh
 ### Fedora
 
 1. Clone this repository
-   (or grab a zip download of the repo and copy the contents of the `fedora` directory to somewhere like `~/Downloads` if
-   you don't have git installed yet)
+   (or grab a zip download of the repo and copy the contents of the `fedora` directory to a new folder like
+   `~/dev-machine-setup` if you don't have git installed yet)
 2. Open Terminal
 3. Navigate to the directory with the `fedora` script contents
 4. Run the setup script:
 
 ```bash
-# Copy the contents of the fedora directory to somewhere like Downloads if you don't have git installed yet to clone
-# the repo
+# Copy the contents of the fedora directory to a new folder like ~/dev-machine-setup if you don't have git installed yet
+# to clone the repo
 
 # Change to that directory
-cd ~/Downloads
+cd ~/dev-machine-setup
 
 # Allow the setup.sh script to run
 chmod 700 ./setup.sh
@@ -163,18 +163,18 @@ chmod 700 ./setup.sh
 ### Debian
 
 1. Clone this repository
-   (or grab a zip download of the repo and copy the contents of the `debian` directory to somewhere like `~/Downloads` if
-   you don't have git installed yet)
+   (or grab a zip download of the repo and copy the contents of the `debian` directory to a new folder like
+   `~/dev-machine-setup` if you don't have git installed yet)
 2. Open Terminal
 3. Navigate to the directory with the `debian` script contents
 4. Run the setup script:
 
 ```bash
-# Copy the contents of the debian directory to somewhere like Downloads if you don't have git installed yet to clone
-# the repo
+# Copy the contents of the debian directory to a new folder like ~/dev-machine-setup if you don't have git installed yet
+# to clone the repo
 
 # Change to that directory
-cd ~/Downloads
+cd ~/dev-machine-setup
 
 # Allow the setup.sh script to run
 chmod 700 ./setup.sh
