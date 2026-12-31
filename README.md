@@ -85,18 +85,18 @@ chmod 700 ./setup.sh
 ### Windows
 
 1. Clone this repository
-   (or grab a zip download of the repo and copy the contents of the `windows` directory to somewhere like `~/Downloads`
-   if you don't have git installed yet)
+   (or grab a zip download of the repo and copy the contents of the `windows` directory to a new folder like
+   `~/dev-machine-setup` if you don't have git installed yet)
 2. Open PowerShell as Administrator
 3. Navigate to the directory with the `windows` script contents
 4. Run the setup script
 
 ```powershell
-# Copy the contents of the windows directory to somewhere like ~/Downloads if you don't have git installed yet to clone
-# the repo
+# Copy the contents of the windows directory to a new folder like ~/dev-machine-setup if you don't have git installed yet
+# to clone the repo
 
 # Change to that directory
-cd ~/Downloads
+cd ~/dev-machine-setup
 
 # Change the PowerShell Execution Policy
 # Note this is _not_ a security boundary, so don't worry...

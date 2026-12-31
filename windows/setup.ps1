@@ -493,20 +493,23 @@ if ($windowsPowerShellModules -and $windowsPowerShellModules.Count -gt 0) {
 
 #endregion Install Windows PowerShell Modules from Vars file
 
-#region Ensure pipx is Installed if Python is Installed
+#region Ensure pipx is Installed if pipx Packages are Specified
 
 $step++
-$stepText = 'Ensure pipx is Installed if Python is Installed'
+$stepText = 'Ensure pipx is Installed if pipx Packages are Specified'
 Write-Progress -Activity $activity -Status (Get-StatusText) -PercentComplete ($step / $totalSteps * 100)
 Write-Information -MessageData 'Checking for pipx installation...'
 
 # Get
 Write-Verbose -Message '[Get] pipx...'
+$pipxPackages = $vars.pipx_packages
 $pipx = Get-Command -Name pipx -ErrorAction SilentlyContinue
 
 # Test
 Write-Verbose -Message '[Test] pipx...'
-if ($null -eq $pipx) {
+if (-not ($pipxPackages -and $pipxPackages.Count -gt 0)) {
+    Write-Information -MessageData 'No pipx packages specified in vars.yaml file, skipping pipx installation.'
+} elseif ($null -eq $pipx) {
     # Set
     Write-Verbose -Message '[Set] pipx is not installed, checking for Python installation...'
     $python = Get-Command -Name python -ErrorAction SilentlyContinue
@@ -515,9 +518,11 @@ if ($null -eq $pipx) {
         Write-Error -Message 'Python is not installed, pipx cannot be installed.'
     } else {
         Write-Verbose -Message '[Set] Python is installed, installing pipx...'
-        # Install pipx using Python's pip
-        python -m pip install --user pipx
-        python -m pipx ensurepath
+        # Install pipx using Python's pip. -P (Python 3.11+) keeps the current
+        # directory off the module search path: this session is elevated, and a
+        # stray typing.py or pip.py there would run in place of the real module.
+        python -P -m pip install --user pipx
+        python -P -m pipx ensurepath
 
         # Refresh Path to ensure pipx is in the PATH in the current session
         Update-SessionEnvironment
@@ -528,7 +533,7 @@ if ($null -eq $pipx) {
     Write-Information -MessageData 'pipx is already installed.'
 }
 
-#endregion Ensure pipx is Installed if Python is Installed
+#endregion Ensure pipx is Installed if pipx Packages are Specified
 
 #region Ensure pipx Packages from Vars file are Installed
 

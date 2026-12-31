@@ -37,8 +37,8 @@ The setup script (`setup.ps1`) automates the installation and configuration of:
 git clone https://github.com/ryanspletzer/dev-machine-setup.git
 cd dev-machine-setup/windows
 
-# Or copy the contents of the windows directory to somewhere like ~/Downloads if you don't have git installed yet
-# cd ~/Downloads
+# Or copy the contents of the windows directory to a new folder like ~/dev-machine-setup if you don't have git installed yet
+# cd ~/dev-machine-setup
 
 # Change the PowerShell Execution Policy
 # Note this is _not_ a security boundary, so don't worry...
@@ -143,7 +143,8 @@ windows_powershell_modules:
 ### pipx Packages
 
 Python tools installed in isolated environments
-(empty on Windows; uv is available via Chocolatey):
+(empty on Windows; uv is available via Chocolatey).
+pipx itself is installed only when this list has entries, and that needs Python 3.11 or later:
 
 ```yaml
 pipx_packages:
