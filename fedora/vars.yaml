@@ -111,7 +111,6 @@ powershell_modules:
   - ExchangeOnlineManagement
   - Microsoft.Graph.Authentication
   - Microsoft.PowerShell.PlatyPS
-  - MSAL.PS
   - Pester
   - posh-git
   - powershell-yaml

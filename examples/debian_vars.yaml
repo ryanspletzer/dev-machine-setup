@@ -225,7 +225,6 @@ powershell_modules:
   - Az.Accounts
   - Microsoft.Graph.Authentication
   - Microsoft.PowerShell.PlatyPS
-  - MSAL.PS
   - Pester
   - posh-git
   - powershell-yaml
