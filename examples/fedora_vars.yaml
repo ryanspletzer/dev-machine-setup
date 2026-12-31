@@ -170,7 +170,6 @@ dnf_packages:
   - name: ruby-devel
   - name: rust
   # QEMU virtualization packages
-  - name: bridge-utils
   - name: libvirt
   - name: qemu-img
   - name: qemu-kvm

@@ -250,7 +250,6 @@ apt_packages:
   - name: ruby-full
   - name: rustup
   # QEMU virtualization packages
-  - name: bridge-utils
   - name: libvirt-clients
   - name: libvirt-daemon-system
   - name: qemu-system
