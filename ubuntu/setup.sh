@@ -90,13 +90,6 @@ else
   # Start background process to keep sudo alive and store its PID
   ( while true; do sudo -k; echo "$SUDO_PASSWORD" | sudo -S -v >/dev/null 2>&1; sleep 15; done ) &
   SUDO_KEEP_ALIVE_PID=$!
-
-  # Write the password to a 0600 temp file for ansible-playbook's
-  # --become-password-file flag, so it never enters the environment
-  # inherited by processes the playbook spawns.
-  BECOME_PASS_FILE=$(mktemp)
-  chmod 600 "$BECOME_PASS_FILE"
-  printf '%s\n' "$SUDO_PASSWORD" > "$BECOME_PASS_FILE"
 fi
 
 # Function to clean up before exit
@@ -105,11 +98,6 @@ cleanup() {
     # Kill the sudo refresh process if it exists
     if [[ -n "${SUDO_KEEP_ALIVE_PID:-}" ]]; then
       kill "$SUDO_KEEP_ALIVE_PID" >/dev/null 2>&1 || true
-    fi
-
-    # Remove the become password file
-    if [[ -n "${BECOME_PASS_FILE:-}" ]] && [[ -f "$BECOME_PASS_FILE" ]]; then
-      rm -f "$BECOME_PASS_FILE"
     fi
   fi
 }
@@ -210,17 +198,21 @@ if [[ -n "$VERBOSITY" ]]; then
   echo "Using verbosity level: $VERBOSITY" | tee -a "$LOG_FILE"
 fi
 
-# Pass the become password via file instead of the environment so child
-# processes spawned by the playbook never inherit it.
-BECOME_ARGS=()
-if [[ "$CI_MODE" != true ]]; then
-  BECOME_ARGS=(--become-password-file "$BECOME_PASS_FILE")
-fi
+# Run ansible-playbook, giving it the become password on stdin. Ansible reads
+# it once at startup, so the install hooks that the playbook runs as this user
+# find it in no file, environment variable or command line.
+run_playbook() {
+  if [[ "$CI_MODE" = true ]]; then
+    ansible-playbook "$@"
+  else
+    printf '%s\n' "$SUDO_PASSWORD" | ansible-playbook --become-password-file - "$@"
+  fi
+}
 
 if [[ -n "$EXTRA_VARS" ]]; then
-  ansible-playbook $VERBOSITY "${BECOME_ARGS[@]}" --extra-vars "{$EXTRA_VARS}" "$PLAYBOOK_FILE"
+  run_playbook $VERBOSITY --extra-vars "{$EXTRA_VARS}" "$PLAYBOOK_FILE"
 else
-  ansible-playbook $VERBOSITY "${BECOME_ARGS[@]}" "$PLAYBOOK_FILE"
+  run_playbook $VERBOSITY "$PLAYBOOK_FILE"
 fi
 
 echo "Setup complete." | tee -a "$LOG_FILE"

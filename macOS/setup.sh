@@ -77,89 +77,91 @@ run_and_log() {
   return "${PIPESTATUS[0]}"
 }
 
-if [[ "$CI_MODE" = true ]]; then
-  echo "CI mode: using passwordless sudo" | tee -a "$LOG_FILE"
-  SUDO_PASSWORD=""
-else
-  # Prompt for sudo password once and store it securely
-  read -rs -p "Enter sudo password: " SUDO_PASSWORD
-  echo
+# Where the sudo password is kept while the Homebrew casks install
+KEYCHAIN_SERVICE="ansible-devmachinesetup-temp"
+KEYCHAIN_ACCOUNT="sudo-password"
 
-  # Store password in keychain with a unique service name
-  KEYCHAIN_SERVICE="ansible-devmachinesetup-temp"
-  KEYCHAIN_ACCOUNT="sudo-password"
+# Function to clean up before exit
+cleanup() {
+  # Keep going past a failed command (such as a log write after the terminal
+  # has closed), and remove the password before anything else.
+  set +e
 
-  # Store password in keychain (overwrite if exists). Feed the command to
-  # security's interactive mode over stdin: passing the password to -w as a
-  # command-line argument would expose it to every local process (via ps)
-  # while the command runs. security -i tokenizes like a shell, so escape
-  # backslashes and double quotes to round-trip the password intact.
+  if [[ "$CI_MODE" != true ]]; then
+    # The playbook has normally removed both of these already, after the casks
+    if [[ -n "${ASKPASS_SCRIPT:-}" ]]; then
+      rm -f "$ASKPASS_SCRIPT"
+    fi
+    if security find-generic-password -s "$KEYCHAIN_SERVICE" -a "$KEYCHAIN_ACCOUNT" >/dev/null 2>&1; then
+      if security delete-generic-password -s "$KEYCHAIN_SERVICE" -a "$KEYCHAIN_ACCOUNT" >/dev/null 2>&1; then
+        echo "Removed password from keychain" | tee -a "$LOG_FILE"
+      else
+        echo "Warning: Failed to remove password from keychain" | tee -a "$LOG_FILE"
+      fi
+    fi
+
+    # Kill the sudo refresh process if it exists
+    if [[ -n "${SUDO_KEEP_ALIVE_PID:-}" ]]; then
+      kill "$SUDO_KEEP_ALIVE_PID" >/dev/null 2>&1
+    fi
+  fi
+
+  echo "Cleanup complete." | tee -a "$LOG_FILE"
+}
+
+# Store the sudo password in the keychain, and create the askpass helper that
+# lets Homebrew casks read it
+store_sudo_password() {
+  # Overwrite any existing item. Feed the command to security's interactive
+  # mode over stdin: passing the password to -w as a command-line argument
+  # would expose it to every local process (via ps) while the command runs.
+  # security -i tokenizes like a shell, so escape backslashes and double
+  # quotes to round-trip the password intact.
   security delete-generic-password -s "$KEYCHAIN_SERVICE" -a "$KEYCHAIN_ACCOUNT" >/dev/null 2>&1 || true
   printf 'add-generic-password -s "%s" -a "%s" -w "%s"\n' \
     "$KEYCHAIN_SERVICE" "$KEYCHAIN_ACCOUNT" \
     "$(printf '%s' "$SUDO_PASSWORD" | sed -e 's/\\/\\\\/g' -e 's/"/\\"/g')" | security -i
 
-  # Create a temporary askpass script that retrieves the password from keychain
+  # Do not export the path: it would let every child process of this script
+  # get the password. The commands that need it are given it by name.
   ASKPASS_SCRIPT=$(mktemp)
   chmod 700 "$ASKPASS_SCRIPT"
   cat > "$ASKPASS_SCRIPT" << EOF
 #!/bin/sh
 security find-generic-password -s "$KEYCHAIN_SERVICE" -a "$KEYCHAIN_ACCOUNT" -w
 EOF
+}
 
-  # Set SUDO_ASKPASS and other environment variables
-  export SUDO_ASKPASS="$ASKPASS_SCRIPT"
+if [[ "$CI_MODE" = true ]]; then
+  echo "CI mode: using passwordless sudo" | tee -a "$LOG_FILE"
+  SUDO_PASSWORD=""
+else
+  # Prompt for sudo password once
+  read -rs -p "Enter sudo password: " SUDO_PASSWORD
+  echo
+fi
 
-  # For Homebrew
-  export HOMEBREW_SUDO_ASKPASS="$ASKPASS_SCRIPT"
+# Clean up on exit, before the password is stored anywhere. The signal traps
+# exit, which runs the EXIT trap; without that the script would carry on.
+trap cleanup EXIT
+trap 'exit 129' HUP
+trap 'exit 130' INT
+trap 'exit 143' TERM
 
-  # sudo with password
-  printf '%s\n' "$SUDO_PASSWORD" | sudo -S -v
+if [[ "$CI_MODE" != true ]]; then
+  # Check the password before storing it; sudo -k drops any cached
+  # credentials, which would let a mistyped one pass
+  sudo -k
+  if ! printf '%s\n' "$SUDO_PASSWORD" | sudo -S -v; then
+    echo "Error: sudo did not accept the password" | tee -a "$LOG_FILE" >&2
+    exit 1
+  fi
+  store_sudo_password
+
   # Start background process to keep sudo alive and store its PID
   ( while true; do sudo -n true; sleep 15; done ) 2>/dev/null &
   SUDO_KEEP_ALIVE_PID=$!
 fi
-
-# Function to clean up before exit
-cleanup() {
-  echo "Performing cleanup..." | tee -a "$LOG_FILE"
-
-  if [[ "$CI_MODE" != true ]]; then
-    # Kill the sudo refresh process if it exists
-    if [[ -n "${SUDO_KEEP_ALIVE_PID:-}" ]]; then
-      echo "Killing sudo keep alive process (PID: $SUDO_KEEP_ALIVE_PID)" | tee -a "$LOG_FILE"
-      kill "$SUDO_KEEP_ALIVE_PID" >/dev/null 2>&1 || true
-    fi
-
-    # Unset environment variables
-    unset SUDO_ASKPASS
-    unset HOMEBREW_SUDO_ASKPASS
-
-    # Remove the temporary askpass script
-    if [[ -n "${ASKPASS_SCRIPT:-}" ]] && [[ -f "$ASKPASS_SCRIPT" ]]; then
-      echo "Removing temporary askpass script: $ASKPASS_SCRIPT" | tee -a "$LOG_FILE"
-      rm -f "$ASKPASS_SCRIPT"
-      if [[ -f "$ASKPASS_SCRIPT" ]]; then
-        echo "Warning: Failed to remove askpass script: $ASKPASS_SCRIPT" | tee -a "$LOG_FILE"
-      else
-        echo "Successfully removed askpass script" | tee -a "$LOG_FILE"
-      fi
-    fi
-
-    # Remove password from keychain
-    if [[ -n "${KEYCHAIN_SERVICE:-}" ]] && [[ -n "${KEYCHAIN_ACCOUNT:-}" ]]; then
-      echo "Removing password from keychain..." | tee -a "$LOG_FILE"
-      if security delete-generic-password -s "$KEYCHAIN_SERVICE" -a "$KEYCHAIN_ACCOUNT" >/dev/null 2>&1; then
-        echo "Successfully removed password from keychain" | tee -a "$LOG_FILE"
-      else
-        echo "Warning: Failed to remove password from keychain" | tee -a "$LOG_FILE"
-      fi
-    fi
-  fi
-}
-
-# Set up trap to ensure cleanup on exit
-trap cleanup EXIT INT TERM
 
 # Install Homebrew if not already installed
 if [[ -x "/opt/homebrew/bin/brew" ]]; then
@@ -167,7 +169,7 @@ if [[ -x "/opt/homebrew/bin/brew" ]]; then
 else
   echo "Installing Homebrew..." | tee -a "$LOG_FILE"
   # Use NONINTERACTIVE to avoid prompts during Homebrew installation
-  NONINTERACTIVE=1 /bin/bash \
+  NONINTERACTIVE=1 SUDO_ASKPASS="${ASKPASS_SCRIPT:-}" /bin/bash \
     -c "$(curl -fsSL https://raw.githubusercontent.com/Homebrew/install/HEAD/install.sh)" 2>&1 | tee -a "$LOG_FILE"
   # shellcheck disable=SC2016
   (echo; echo 'eval "$(/opt/homebrew/bin/brew shellenv)"') >> ~/.zprofile
@@ -265,11 +267,16 @@ fi
 
 # Pass the become password via file instead of the environment so child
 # processes spawned by the playbook never inherit it. The askpass script
-# is executable, so ansible-playbook runs it and uses its stdout
-# (the password from the keychain) as the become password.
+# is executable, so ansible-playbook runs it once at startup and uses its
+# stdout (the password from the keychain) as the become password. The
+# playbook also gets what it needs to let casks use the script and to
+# remove it, with the keychain item, once they are installed.
 BECOME_ARGS=()
 if [[ "$CI_MODE" != true ]]; then
   BECOME_ARGS=(--become-password-file "$ASKPASS_SCRIPT")
+  EXTRA_VARS="${EXTRA_VARS:+$EXTRA_VARS, }\"sudo_askpass\": \"$(json_escape "$ASKPASS_SCRIPT")\""
+  EXTRA_VARS="$EXTRA_VARS, \"sudo_keychain_service\": \"$KEYCHAIN_SERVICE\""
+  EXTRA_VARS="$EXTRA_VARS, \"sudo_keychain_account\": \"$KEYCHAIN_ACCOUNT\""
 fi
 
 if [[ -n "$EXTRA_VARS" ]]; then

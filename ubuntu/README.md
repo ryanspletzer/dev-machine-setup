@@ -252,7 +252,8 @@ ansible-playbook -t apt,git setup.yaml
 
 ## Security Notes
 
-- The setup script securely handles your sudo password.
+- The setup script keeps your sudo password in memory and passes it to Ansible on stdin.
+  It is not written to disk.
 - All sudo operations are performed via Ansible which is safer than multiple direct sudo calls.
 - The script only runs commands defined in the Ansible playbook or in your custom commands / custom script.
 

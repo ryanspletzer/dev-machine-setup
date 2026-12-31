@@ -262,10 +262,12 @@ The playbook uses tags to allow selective execution of tasks:
 
 ## Security Notes
 
-- The setup script securely handles your sudo password via storing it securely in macOS Keychain and removes it after
-  completion.
-  This is to prevent additional prompts throughout the running of the script.
-- All credentials are temporary and cleaned up when the script exits.
+- The setup script keeps your sudo password in your login keychain while Homebrew casks install,
+  so that they do not prompt for it.
+  The playbook removes it right after the casks, and the script removes it on exit if the run stops earlier.
+  Until then, other programs running as you can read it.
+- After that, only Ansible holds the password, in memory.
+  A custom command or script that installs a cask or calls `sudo` as you cannot get it from the script.
 - The script only runs commands defined in the Ansible playbook or in your custom commands / custom script.
 
 ## Notes for Apple Silicon Macs
