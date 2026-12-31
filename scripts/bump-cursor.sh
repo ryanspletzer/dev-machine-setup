@@ -46,6 +46,14 @@ if [[ -z "$download_url" ]] || [[ -z "$version" ]]; then
   exit 1
 fi
 
+# The URL is spliced into a sed program below, so accept only the expected
+# host and characters that are inert there
+url_pattern='^https://downloads\.cursor\.com/[A-Za-z0-9._/-]+$'
+if [[ ! "$download_url" =~ $url_pattern ]]; then
+  echo "Error: unexpected downloadUrl in API response" >&2
+  exit 1
+fi
+
 echo "Latest stable: $version"
 echo "URL: $download_url"
 
