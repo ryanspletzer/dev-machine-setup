@@ -67,6 +67,15 @@ external_apt_repositories:
     suites: "{{ ansible_facts['distribution_release'] }}"
     components: main
     architectures: "{{ deb_architecture }}"
+  # Microsoft Edge repository
+  - name: edge
+    signed_by: https://packages.microsoft.com/keys/microsoft.asc
+    uris: https://packages.microsoft.com/repos/edge
+    suites: stable
+    components: main
+    architectures: "{{ deb_architecture }}"
+    supported_architectures:
+      - amd64
   # FEX emulator for ARM64
   - name: fex-emu
     signed_by: "https://keyserver.ubuntu.com/pks/lookup?op=get&options=mr&exact=on&search=0xEDB98BFE8A2310DC9C4A376E76DBFEBEA206F5AC"
@@ -218,7 +227,6 @@ apt_packages:
   - name: ruby-full
   - name: rustup
   # QEMU virtualization packages
-  - name: bridge-utils
   - name: libvirt-clients
   - name: libvirt-daemon-system
   - name: qemu-system
@@ -285,7 +293,6 @@ powershell_modules:
   - ExchangeOnlineManagement
   - Microsoft.Graph.Authentication
   - Microsoft.PowerShell.PlatyPS
-  - MSAL.PS
   - Pester
   - posh-git
   - powershell-yaml

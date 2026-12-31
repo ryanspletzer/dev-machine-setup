@@ -65,7 +65,7 @@ choco_packages:
   # - name: visualstudio2022professional
   # - name: visualstudio2022enterprise
   # Required for vscode_extensions
-  - name: visualstudiocode
+  - name: vscode
   - name: zoom
   - name: zulu
 

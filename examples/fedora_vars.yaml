@@ -49,6 +49,14 @@ external_dnf_repositories:
     baseurl: "https://download.docker.com/linux/fedora/$releasever/$basearch/stable"
     gpgkey: https://download.docker.com/linux/fedora/gpg
     gpgcheck: true
+  # Microsoft Edge repository
+  - name: edge
+    description: Microsoft Edge
+    baseurl: https://packages.microsoft.com/yumrepos/edge
+    gpgkey: https://packages.microsoft.com/keys/microsoft.asc
+    gpgcheck: true
+    supported_architectures:
+      - x86_64
   # GitHub CLI repository
   - name: github-cli
     description: GitHub CLI
@@ -162,7 +170,6 @@ dnf_packages:
   - name: ruby-devel
   - name: rust
   # QEMU virtualization packages
-  - name: bridge-utils
   - name: libvirt
   - name: qemu-img
   - name: qemu-kvm
@@ -199,7 +206,6 @@ powershell_modules:
   - Az.Accounts
   - Microsoft.Graph.Authentication
   - Microsoft.PowerShell.PlatyPS
-  - MSAL.PS
   - Pester
   - posh-git
   - powershell-yaml
